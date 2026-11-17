@@ -1,0 +1,333 @@
+<title>Concorrentes do Ponto SaaS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: coluna única de leitura (~72ch) com tabelas que se expandem até 1180px; seções separadas por uma régua de horário (HH:MM) */
+:root {
+  --bg: #F6F7F6;
+  --surface: #FFFFFF;
+  --ink: #18201F;
+  --muted: #5A6664;
+  --line: #D9DFDD;
+  --accent: #0E6B63;
+  --accent-soft: #E1EFEC;
+  --warn: #9A5B00;
+  --warn-soft: #FBEFD9;
+  --bad: #A23B2E;
+  --bad-soft: #F8E3DF;
+  --ok: #2F6B2F;
+  --ok-soft: #E3F0E1;
+  --f-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111716; --surface: #182120; --ink: #E6ECEA; --muted: #9BA9A6; --line: #2C3836;
+    --accent: #5CC2B6; --accent-soft: #163331; --warn: #E2A84B; --warn-soft: #33270F;
+    --bad: #EE8A7C; --bad-soft: #3A1E1A; --ok: #8CCB86; --ok-soft: #1B2F1A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111716; --surface: #182120; --ink: #E6ECEA; --muted: #9BA9A6; --line: #2C3836;
+  --accent: #5CC2B6; --accent-soft: #163331; --warn: #E2A84B; --warn-soft: #33270F;
+  --bad: #EE8A7C; --bad-soft: #3A1E1A; --ok: #8CCB86; --ok-soft: #1B2F1A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 48px 80px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 56px; }
+.prose { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 20px; }
+.sec-head { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 20px; }
+.sec-head .eyebrow { color: var(--accent); }
+header { display: grid; gap: 16px; }
+.meta { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.lead { font-size: 1.15rem; color: var(--ink); }
+
+.findings { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.findings li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.findings li:first-child { border-top: 0; }
+.findings .n { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.findings strong { font-weight: 700; }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--bg); }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td .sub { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; white-space: normal; }
+.price { font-family: var(--f-mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-family: var(--f-mono); font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.no { background: var(--bad-soft); color: var(--bad); }
+.chip.na { background: var(--line); color: var(--muted); }
+td ul { margin: 0; padding-left: 1.1em; }
+td li + li { margin-top: 2px; }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.opp { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.opp .why { color: var(--muted); font-size: 0.95rem; }
+.opp .tag { font-family: var(--f-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+
+.law { background: var(--accent-soft); border-radius: 6px; padding: 24px; display: grid; gap: 14px; }
+.law ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.law code { font-family: var(--f-mono); font-size: 0.9em; }
+
+.patterns { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 6px; padding: 16px 20px; font-size: 0.95rem; }
+.note strong { color: var(--warn); }
+ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.sources { columns: 2 300px; column-gap: 32px; font-size: 0.88rem; margin: 0; padding-left: 1.1em; }
+.sources li { break-inside: avoid; margin-bottom: 6px; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  body { font-size: 16px; padding-block: 28px 56px; }
+  .findings li { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+
+<div class="wrap">
+  <header class="prose">
+    <span class="eyebrow">Descoberta · Etapa 1</span>
+    <h1>Concorrentes do Ponto SaaS</h1>
+    <p class="lead">Mapa dos principais sistemas de controle de ponto vendidos no Brasil e no exterior: o que oferecem, quanto cobram, onde falham e onde há espaço para um produto B2B novo, do pequeno ao grande porte.</p>
+    <div class="meta"><span>12/11/2026</span><span>12 produtos analisados</span><span>Fontes públicas, sem demo</span></div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">08:00 · Resumo</span><h2>O que importa</h2></div>
+    <ol class="findings prose" style="max-width:none">
+      <li><span class="n">01</span><p><strong>No Brasil, o ponto legal é obrigatório e nivela todo mundo.</strong> Os grandes nacionais declaram conformidade com a Portaria 671 (REP-P). Os estrangeiros não atendem, com exceção da Factorial. Quem quiser vender ponto no Brasil precisa nascer conforme.</p></li>
+      <li><span class="n">02</span><p><strong>Reconhecimento facial, geolocalização e registro offline já são básicos.</strong> Aparecem em quase todos. Não diferenciam mais.</p></li>
+      <li><span class="n">03</span><p><strong>A maior dor dos usuários é o ponto que não registra.</strong> As queixas no Reclame Aqui contra Sólides (Tangerino) e VR Pontomais falam de app que não bate o ponto, sistema fora do ar e registros que somem. Confiabilidade é o atributo mais valioso e o menos entregue.</p></li>
+      <li><span class="n">04</span><p><strong>O preço é público para pequenas e opaco para grandes.</strong> Até 10 colaboradores há tabela ou plano grátis. De média para cima, Ahgora, UKG e Rippling vendem sob consulta, com taxa de implantação.</p></li>
+      <li><span class="n">05</span><p><strong>Ninguém cobre bem Brasil e exterior ao mesmo tempo.</strong> Os nacionais param na fronteira. Os globais não tratam CLT, CCT e Portaria 671. A Factorial é a mais próxima, mas é uma suíte de RH em que o ponto é um módulo.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">09:00 · Brasil</span><h2>Concorrentes nacionais</h2></div>
+    <p class="prose">Preços são valores de referência mensais publicados por fornecedores, revendas ou terceiros. Variam entre fontes; confirme com cotação.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Produto</th><th>Porte</th><th>Preço de referência</th><th>Portaria 671</th><th>Destaques</th><th>Pontos fracos</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Sólides Ponto<span class="sub">ex-Tangerino, grupo Sólides</span></td>
+            <td>Pequena e média</td>
+            <td class="price">Grátis até 10 colab. e 1 filial<br>Completo: sob consulta (blog cita a partir de R$ 99,90 até 10)</td>
+            <td><span class="chip ok">Declara REP-P</span></td>
+            <td><ul><li>Plano gratuito como porta de entrada</li><li>Facial, geolocalização, offline, totem</li><li>Exporta AFD, AFDT e ACJEF</li><li>Suíte de RH em volta</li></ul></td>
+            <td><ul><li>Queixas de totem que não registra</li><li>Reajustes altos citados por clientes</li><li>Menos de 50% das reclamações respondidas</li></ul></td>
+          </tr>
+          <tr>
+            <td>VR Pontomais<span class="sub">grupo VR</span></td>
+            <td>Pequena e média</td>
+            <td class="price">Essencial R$ 59,90 · Gerencial R$ 109 · Profissional R$ 134 · Corporativo R$ 147 (até 10 usuários)</td>
+            <td><span class="chip warn">Declara; INPI não exibido</span></td>
+            <td><ul><li>Ponto por WhatsApp e QR Code</li><li>Cerca virtual, assinatura eletrônica</li><li>Admissão digital, holerite, escalas</li><li>Venda casada com benefícios VR</li></ul></td>
+            <td><ul><li>Relatos de indisponibilidade em 2025</li><li>Migração para o SuperApp com falhas</li><li>Suporte lento, sem canal ágil</li></ul></td>
+          </tr>
+          <tr>
+            <td>Ahgora<span class="sub">TOTVS</span></td>
+            <td>Média e grande</td>
+            <td class="price">Sob consulta: implantação + mensal por headcount e tipo de coletor</td>
+            <td><span class="chip ok">REP-C e REP-P</span></td>
+            <td><ul><li>Multi-unidade numa tela, perfis descentralizados</li><li>ISO 27001</li><li>Integra TOTVS RM, Protheus e Fluig</li><li>Até 16 dashboards</li></ul></td>
+            <td><ul><li>Preço opaco</li><li>Implantação pesada</li><li>Valor maior para quem já é TOTVS</li></ul></td>
+          </tr>
+          <tr>
+            <td>Secullum Ponto Web<span class="sub">Secullum</span></td>
+            <td>Pequena e média</td>
+            <td class="price">Até 10 func.: Basic R$ 49,90–64,90 · Pro R$ 59,90–74,90 · Ultimate R$ 79,90–104,90</td>
+            <td><span class="chip ok">REP-P</span></td>
+            <td><ul><li>Rede grande de revendas</li><li>Vende junto com relógio físico</li><li>Preço por faixa decrescente</li></ul></td>
+            <td><ul><li>Preço varia por revenda</li><li>Experiência depende do revendedor</li></ul></td>
+          </tr>
+          <tr>
+            <td>Oitchau<span class="sub">independente</span></td>
+            <td>Pequena e média</td>
+            <td class="price">Sob consulta</td>
+            <td><span class="chip na">Não verificado</span></td>
+            <td><ul><li>Pouca informação pública</li></ul></td>
+            <td><ul><li>Avaliar em demo</li></ul></td>
+          </tr>
+          <tr>
+            <td>Factorial<span class="sub">Espanha, atua no Brasil</span></td>
+            <td>Pequena e média, global</td>
+            <td class="price">A partir de R$ 10,30 por usuário</td>
+            <td><span class="chip ok">Declara REP-P</span></td>
+            <td><ul><li>Suíte de RH completa</li><li>Única global com ponto legal no Brasil</li></ul></td>
+            <td><ul><li>Ponto é módulo, não foco</li><li>Preço por usuário pesa em quadro grande</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">12:00 · Exterior</span><h2>Concorrentes internacionais</h2></div>
+    <p class="prose">Valores em dólar por mês. Nenhum destes atende a Portaria 671. Servem de referência de produto e de modelo de preço para a expansão.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Produto</th><th>Foco</th><th>Preço de referência</th><th>Modelo</th><th>Destaques</th><th>Pontos fracos</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Deputy<span class="sub">Austrália</span></td>
+            <td>Turnos, varejo e serviços</td>
+            <td class="price">Lite $5 · Core $6,50 · Pro $9 por usuário; mínimo $30</td>
+            <td>Por usuário + add-ons</td>
+            <td><ul><li>Escala e ponto juntos</li><li>Troca de turno, biometria</li><li>Add-ons de HR, analytics, mensagens</li></ul></td>
+            <td><ul><li>Add-ons encarecem a conta</li></ul></td>
+          </tr>
+          <tr>
+            <td>Connecteam<span class="sub">Israel/EUA</span></td>
+            <td>Equipes de campo</td>
+            <td class="price">Grátis até 10 · $29 / $49 / $99 por hub até 30 usuários; depois $0,80–4,20 por usuário</td>
+            <td>Por hub + por usuário</td>
+            <td><ul><li>Mobile-first</li><li>GPS, cerca virtual, checklists</li><li>Comunicação interna junto</li></ul></td>
+            <td><ul><li>Estrutura de preço confusa</li><li>Funções essenciais em planos caros</li></ul></td>
+          </tr>
+          <tr>
+            <td>Homebase<span class="sub">EUA</span></td>
+            <td>Pequeno varejo e restaurantes</td>
+            <td class="price">Grátis até 10 (1 local) · $30 / $70 / $120 por local</td>
+            <td>Por local</td>
+            <td><ul><li>Ponto pelo PDV ou tablet</li><li>Foto e PIN na batida</li></ul></td>
+            <td><ul><li>Não escala para grande porte</li><li>Folha cobrada à parte</li></ul></td>
+          </tr>
+          <tr>
+            <td>Clockify<span class="sub">EUA/Sérvia</span></td>
+            <td>Horas por projeto</td>
+            <td class="price">Grátis até 5 · $3,99 a $11,99 por usuário (anual)</td>
+            <td>Por usuário</td>
+            <td><ul><li>Muito barato</li><li>SSO e auditoria no Enterprise</li></ul></td>
+            <td><ul><li>Timesheet, não ponto legal</li></ul></td>
+          </tr>
+          <tr>
+            <td>Rippling<span class="sub">EUA</span></td>
+            <td>Plataforma de RH global</td>
+            <td class="price">Base a partir de $8 por funcionário + ~$40 fixo; ponto a partir de ~$2 por funcionário</td>
+            <td>Plataforma + módulos</td>
+            <td><ul><li>Tudo integrado: RH, folha, TI</li><li>Folha global e EOR</li></ul></td>
+            <td><ul><li>Custo sobe a cada módulo</li><li>Preço só por cotação</li></ul></td>
+          </tr>
+          <tr>
+            <td>UKG Pro WFM<span class="sub">EUA</span></td>
+            <td>Enterprise</td>
+            <td class="price">Sob consulta</td>
+            <td>Contrato enterprise</td>
+            <td><ul><li>Motor de regras: horas extras, adicionais, acordos sindicais</li><li>Folha em mais de 160 países via parceiros</li></ul></td>
+            <td><ul><li>Complexo e caro</li><li>Ataque de ransomware em 2021</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">13:00 · Padrões</span><h2>Como o mercado se organiza</h2></div>
+    <ul class="patterns prose">
+      <li><strong>Cobrança.</strong> No Brasil, mensalidade fixa para até 10 colaboradores e valor por colaborador acima disso, decrescente por faixa. Lá fora, por usuário (Deputy, Clockify), por local (Homebase) ou por hub (Connecteam).</li>
+      <li><strong>Freemium até 10.</strong> Sólides, Connecteam e Homebase dão o produto grátis para equipes pequenas e cobram pela gestão: exportação para folha, múltiplas filiais e relatórios.</li>
+      <li><strong>Formas de registro.</strong> App, web, totem em tablet, facial e geolocalização são comuns. WhatsApp e QR Code são marca do Brasil (Pontomais).</li>
+      <li><strong>Escada de produto.</strong> Ponto → banco de horas → escalas → férias e afastamentos → admissão e holerite → suíte de RH. Os nacionais sobem essa escada para reter cliente.</li>
+      <li><strong>Grande porte.</strong> Venda consultiva, implantação paga, integração com ERP e folha, certificações de segurança.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">14:00 · Oportunidades</span><h2>Onde há espaço</h2></div>
+    <div class="grid2">
+      <div class="opp"><span class="tag">Confiança</span><h3>Ponto que nunca se perde</h3><p>Registro offline-first, com confirmação visível na hora ("seu ponto foi recebido às 08:02") e comprovante imediato. Status público de disponibilidade.</p><p class="why">Ataca direto a queixa nº 1 contra os líderes.</p></div>
+      <div class="opp"><span class="tag">Médio e grande porte</span><h3>Enterprise sem implantação de meses</h3><p>Multi-CNPJ, multi-filial, hierarquia de aprovação e regras de convenção coletiva configuráveis pelo próprio RH, sem depender de ERP específico.</p><p class="why">Ahgora brilha para quem é TOTVS; quem não é fica sem opção ágil.</p></div>
+      <div class="opp"><span class="tag">Preço</span><h3>Tabela pública até o enterprise</h3><p>Calculadora no site para qualquer tamanho de empresa. Implantação com prazo e valor conhecidos.</p><p class="why">De média para cima, todos escondem o preço.</p></div>
+      <div class="opp"><span class="tag">Expansão</span><h3>Brasil e exterior num só produto</h3><p>Motor de regras por país desde o início: Portaria 671 e CLT no Brasil, e pacotes de legislação para os próximos mercados.</p><p class="why">Atende empresas brasileiras com operação fora e prepara a entrada lá fora.</p></div>
+      <div class="opp"><span class="tag">UX de gestão</span><h3>Fechamento do ponto sem planilha</h3><p>Fila de inconsistências (falta, atraso, batida ímpar) que o gestor resolve em poucos cliques, antes de o RH fechar a folha.</p><p class="why">É onde RH e gestores perdem mais tempo todo mês. Hipótese a validar em entrevistas.</p></div>
+      <div class="opp"><span class="tag">Atendimento</span><h3>Suporte que responde</h3><p>Canal rápido (chat ou WhatsApp) com prazo de resposta garantido por plano.</p><p class="why">Reclamação recorrente contra Pontomais e Tangerino.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">15:00 · Requisito legal</span><h2>O que a Portaria 671 exige de um REP-P</h2></div>
+    <div class="law prose" style="max-width:none">
+      <p>A Portaria MTP 671/2021 define três tipos de registrador: REP-C (relógio convencional, certificado pelo INMETRO), REP-A (alternativo, precisa de acordo coletivo) e REP-P (programa de computador). Um SaaS de ponto é um REP-P.</p>
+      <ul>
+        <li>Registro do programa no INPI.</li>
+        <li>Atestado técnico e termo de responsabilidade emitidos pelo fabricante.</li>
+        <li>Comprovante de registro de ponto disponível ao trabalhador a cada batida.</li>
+        <li>Geração dos arquivos fiscais <code>AFD</code> (fonte de dados) e <code>AEJ</code> (eletrônico de jornada).</li>
+        <li>Espelho de ponto e guarda dos registros na nuvem, sem alteração dos originais.</li>
+      </ul>
+      <p>Isso entra no escopo do MVP, não depois. Vale validar com um advogado trabalhista antes de começar o desenvolvimento.</p>
+    </div>
+  </section>
+
+  <section class="prose">
+    <div class="note"><strong>Limites desta análise.</strong> Os preços vêm de páginas de fornecedores, revendas e comparativos de terceiros, com datas diferentes, e alguns se contradizem. As reclamações do Reclame Aqui são casos individuais. Não fiz demo de nenhum produto. Antes de definir preço e posicionamento, confirme com cotações e testes.</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">16:00 · Próximos passos</span><h2>Sugestão de continuação</h2></div>
+    <ol class="steps prose">
+      <li>Escolher o recorte inicial: qual porte e qual setor atacar primeiro.</li>
+      <li>Fazer teste grátis ou demo de 3 concorrentes (Sólides, Pontomais, Ahgora) e registrar fluxos e telas.</li>
+      <li>Entrevistar 5 a 8 pessoas de RH/DP e gestores para validar as dores.</li>
+      <li>Definir personas e jornadas: colaborador, gestor, RH/DP, administrador.</li>
+      <li>Escrever o escopo do MVP com os requisitos da Portaria 671 já incluídos.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">17:00 · Fontes</span><h2>Fontes consultadas</h2></div>
+    <ul class="sources">
+      <li><a href="https://solides.com.br/modulos-gratuitos/">Sólides: módulos gratuitos</a></li>
+      <li><a href="https://solides.com.br/blog/solides-controle-de-ponto/">Sólides: controle de ponto</a></li>
+      <li><a href="https://timefy.app/blog/timefy-ou-solides-ponto">Timefy x Sólides Ponto</a></li>
+      <li><a href="https://querobolsa.com.br/revista/tangerino">Tangerino agora é Sólides Ponto</a></li>
+      <li><a href="https://www.vr.com.br/controle-de-ponto">VR Pontomais: controle de ponto</a></li>
+      <li><a href="https://beneficiocolaborador.com.br/pontomais-controle-de-ponto-planos-e-precos/">Pontomais: planos e preços 2026</a></li>
+      <li><a href="https://www.pontofacialempresas.com.br/blog/vr-pontomais-e-bom">iopoint: VR Pontomais é bom?</a></li>
+      <li><a href="https://produtos.totvs.com/produto/totvs-rh/ponto-eletronico-linha-ahgora/">TOTVS RH Ponto Eletrônico, linha Ahgora</a></li>
+      <li><a href="https://timefy.app/blog/timefy-ou-ahgora">Timefy x Ahgora</a></li>
+      <li><a href="https://www.globalgcs.com.br/rh-e-capital-humano/suites-de-rh-totvs/ahgora">Global GCS: Ahgora integrado ao TOTVS</a></li>
+      <li><a href="https://www.secullum.com.br/pt/perguntas-frequentes/1115">Secullum: política comercial</a></li>
+      <li><a href="https://www.casadoponto.com.br/softwares/sistemas-de-gestao-de-folha-ponto/secullum-ponto">Casa do Ponto: Secullum</a></li>
+      <li><a href="https://sonodaponto.com.br/ponto-web-secullum/">Sonoda Ponto: Secullum Web</a></li>
+      <li><a href="https://otimizapro.com/artigo-melhor-ponto-eletronico-empresa">OtimizaPro: 10 sistemas comparados</a></li>
+      <li><a href="https://factorialhr.com.br/planos-e-precos">Factorial: planos e preços</a></li>
+      <li><a href="https://factorialhr.com.br/blog/portaria-671/">Factorial: documentos da Portaria 671</a></li>
+      <li><a href="https://espacolegislacao.totvs.com/portaria-671/">TOTVS: Portaria 671/2021</a></li>
+      <li><a href="https://www.reclameaqui.com.br/empresa/tangerino-tecnologia/">Reclame Aqui: Tangerino</a></li>
+      <li><a href="https://www.reclameaqui.com.br/tangerino-tecnologia/um-app-de-ponto-que-nao-bate-o-ponto_VaTwe5awCeKHBhLY/">Reclame Aqui: app que não bate o ponto</a></li>
+      <li><a href="https://www.reclameaqui.com.br/grupo-vr/sistema-de-ponto-eletronico-da-pontomais-inacessivel-ha-dois-dias_JK1ucXw69RBXeZ6Q/">Reclame Aqui: Pontomais inacessível</a></li>
+      <li><a href="https://www.reclameaqui.com.br/grupo-vr/plataforma-pontomaisvr-implantacao-ruim-lentidao-suporte-demorado-limitacoes-e-erros-em-diversas-funcionalidades_RyV8BTfL9qZnR-DA/">Reclame Aqui: implantação e suporte Pontomais</a></li>
+      <li><a href="https://erpresearch.com/erp-add-ons/time-attendance/deputy/pricing">ERPResearch: Deputy pricing</a></li>
+      <li><a href="https://www.capterra.com/p/147589/Deputy/">Capterra: Deputy</a></li>
+      <li><a href="https://dupple.com/pricing/connecteam">Dupple: Connecteam pricing</a></li>
+      <li><a href="https://capterra.com/p/153076/Homebase/pricing/">Capterra: Homebase pricing</a></li>
+      <li><a href="https://costbench.com/software/employee-scheduling/homebase/">CostBench: Homebase</a></li>
+      <li><a href="https://www.timely.com/blog/clockify-pricing/">Timely: Clockify pricing</a></li>
+      <li><a href="https://gusto.com/resources/guides/switch-payroll-providers/rippling-pricing">Gusto: Rippling pricing</a></li>
+      <li><a href="https://www.rippling.com/pricing">Rippling: pricing</a></li>
+      <li><a href="https://thecfoclub.com/tools/ukg-review/">The CFO Club: UKG review</a></li>
+      <li><a href="https://connecteam.com/reviews/ukg/">Connecteam: UKG review</a></li>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de ponto – Minha jornada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar__top">
+      <div class="logo"></div>
+      <nav class="nav">
+        <a class="nav__item" href="index.html"><span class="nav__ico" style="--ico:url(assets/nav-inicio.svg)" aria-hidden="true"></span><span>Início</span></a>
+        <a class="nav__item" href="escala.html" data-clt><span class="nav__ico" style="--ico:url(assets/nav-meu-ponto.svg)" aria-hidden="true"></span><span>Escala e banco de horas</span></a>
+        <a class="nav__item is-active" href="historico.html" data-clt aria-current="page"><span class="nav__ico" style="--ico:url(assets/nav-jornada.svg)" aria-hidden="true"></span><span>Minha jornada</span></a>
+        <a class="nav__item" href="tarefas.html"><span class="nav__ico" style="--ico:url(assets/nav-tarefas.svg)" aria-hidden="true"></span><span>Minhas tarefas</span></a>
+        <a class="nav__item" href="#" data-clt><span class="nav__ico" style="--ico:url(assets/nav-ausencias.svg)" aria-hidden="true"></span><span>Ausências e folgas</span></a>
+        <a class="nav__item" href="#"><span class="nav__ico" style="--ico:url(assets/nav-solicitacoes.svg)" aria-hidden="true"></span><span>Solicitações</span></a>
+      </nav>
+    </div>
+    <nav class="nav nav--bottom">
+      <a class="nav__item" href="#"><span class="nav__ico" style="--ico:url(assets/nav-config.svg)" aria-hidden="true"></span><span>Configurações</span></a>
+      <a class="nav__item" href="#"><span class="nav__ico" style="--ico:url(assets/nav-ajuda.svg)" aria-hidden="true"></span><span>Ajuda</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <h1 class="page-title">Histórico de registros</h1>
+      <div class="page-head__acoes">
+        <!-- EXPLORACAO: toggle CLT/PJ so para testar a interface; nao entra no produto final -->
+      <div class="modo" role="group" aria-label="Tipo de contrato (exploração)">
+        <button type="button" class="modo__op" data-modo="clt" aria-pressed="true">CLT</button>
+        <button type="button" class="modo__op" data-modo="pj" aria-pressed="false">PJ</button>
+      </div>
+        <div data-clt class="mes" role="group" aria-label="Período">
+          <button class="mes__btn" id="mes-ant" aria-label="Mês anterior">&#8249;</button>
+          <strong class="mes__nome" id="mes-nome"></strong>
+          <button class="mes__btn" id="mes-prox" aria-label="Próximo mês">&#8250;</button>
+        </div>
+        <button class="btn btn--soft btn--auto" id="exportar" data-clt>Exportar espelho (PDF)</button>
+      </div>
+    </header>
+
+    <section data-clt class="resumo" id="resumo" aria-label="Resumo do período"></section>
+
+    <section class="card lista" data-clt>
+      <div class="lista__topo">
+        <div class="card__titulos"><h2 class="card__title">Registros por dia</h2><span class="card__sub">Clique em um dia para ver as batidas e os comprovantes</span></div>
+        <label class="filtro"><input type="checkbox" id="so-pendencias"> Mostrar só pendências</label>
+      </div>
+      <div class="lista__cab" aria-hidden="true">
+        <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Saldo</span><span>Status</span><span></span>
+      </div>
+      <div id="dias"></div>
+      <div class="legenda">
+        <span><i class="st st--ok"></i>OK</span>
+        <span><i class="st st--andamento"></i>Em andamento</span>
+        <span><i class="st st--atraso"></i>Atraso</span>
+        <span><i class="st st--incompleto"></i>Incompleto</span>
+        <span><i class="st st--feriado"></i>Feriado</span>
+        <span><i class="st st--folga"></i>Folga</span>
+      </div>
+    </section>
+    <!-- PJ: a pagina depende de ponto, que o contrato PJ nao tem -->
+    <section class="card pj-vazio" data-pj>
+      <span class="badge-icon"><img src="assets/tarefas.svg" alt=""></span>
+      <h2 class="card__title">Sem registro de ponto no contrato PJ</h2>
+      <p class="muted">Como PJ (ME ou MEI), você não registra ponto. Suas horas vêm do tempo dedicado às tarefas, que você acompanha em Minhas tarefas.</p>
+      <a class="btn btn--primary btn--auto" href="tarefas.html">Ver minhas tarefas</a>
+    </section>
+  </main>
+</div>
+
+<dialog class="modal modal--comprovante" id="modal-comprovante" aria-labelledby="comp-titulo">
+  <div class="modal__head">
+    <div>
+      <h2 class="modal__title" id="comp-titulo">Comprovante de registro de ponto</h2>
+      <p class="muted">REP-P · Portaria MTP 671/2021</p>
+    </div>
+    <button class="modal__close" id="comp-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="comp-corpo">
+    <figure class="comp-foto">
+      <div class="comp-foto__img" id="comp-foto" role="img" aria-label="Foto registrada no momento do ponto">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg>
+      </div>
+      <figcaption class="muted xs" id="comp-foto-legenda">Foto do registro</figcaption>
+    </figure>
+    <dl class="comp" id="comp-dados"></dl>
+  </div>
+  <button class="btn btn--primary btn--block" id="comp-baixar">Baixar PDF</button>
+</dialog>
+
+<script src="comum.js"></script>
+<script src="historico.js"></script>
+</body>
+</html>
