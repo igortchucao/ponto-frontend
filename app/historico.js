@@ -48,26 +48,6 @@ function diasDoMes() {
   return lista.reverse(); // mais recente primeiro
 }
 
-function renderResumo(dias) {
-  const uteis = dias.filter(d => ['ok', 'atraso', 'incompleto'].includes(d.status));
-  const trab = dias.reduce((s, d) => s + (d.total || 0), 0);
-  const prev = uteis.length * JORNADA_MIN;
-  const saldo = uteis.reduce((s, d) => s + (d.saldo || 0), 0);
-  const atrasos = dias.filter(d => d.status === 'atraso').length;
-  const pend = dias.filter(d => d.status === 'incompleto').length;
-  const cards = [
-    ['Horas trabalhadas', dur(trab), ''],
-    ['Horas previstas', dur(prev), ''],
-    ['Saldo do período', saldoTxt(saldo), saldo >= 0 ? 'positive' : 'negative'],
-    ['Atrasos', String(atrasos), atrasos ? 'warn' : ''],
-    ['Pendências', String(pend), pend ? 'negative' : ''],
-  ];
-  document.getElementById('resumo').innerHTML = cards.filter(Boolean).map(([t, v, c, sub, href]) => {
-    const tag = href ? 'a' : 'div';
-    return `<${tag} class="card resumo__item${href ? ' resumo__item--link' : ''}"${href ? ` href="${href}"` : ''}><span class="muted">${t}</span><strong class="resumo__valor ${c}">${v}</strong>${sub ? `<span class="muted xs">${sub}</span>` : ''}</${tag}>`;
-  }).join('');
-}
-
 function renderDias(dias) {
   const soPend = document.getElementById('so-pendencias').checked;
   const alvo = document.getElementById('dias');
@@ -120,7 +100,6 @@ function render() {
   document.getElementById('mes-nome').textContent = nome.charAt(0).toUpperCase() + nome.slice(1);
   document.getElementById('mes-prox').disabled = ano === hoje.getFullYear() && mes === hoje.getMonth();
   const dias = diasDoMes();
-  renderResumo(dias);
   renderDias(dias);
 }
 
