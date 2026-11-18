@@ -428,6 +428,26 @@ a { text-decoration: none; color: inherit; }
 .st--incompleto { background: #c0392b; }
 .st--feriado { background: #8e7cf0; }
 .st--folga { background: var(--gray-4); }
+.st--aguardando { background: var(--track); }
+.st--antecipada { background: #e0a020; }
+.st--ajuste { background: var(--primary); }
+.dia__status { flex-wrap: wrap; gap: 2px 12px; }
+.dia__st { display: flex; align-items: center; gap: 8px; }
+.dia__acao { padding: 0; }
+.dia__b.pedido { color: var(--primary); font-style: italic; }
+/* Pedido de ajuste */
+.modal--ajuste { width: min(440px, calc(100% - 32px)); }
+.aj { display: flex; flex-direction: column; gap: 16px; }
+.aj__linha { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.aj__campo { display: flex; flex-direction: column; gap: 6px; }
+.aj__rotulo { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.aj__campo strong { height: 40px; display: flex; align-items: center; font-size: var(--fs-sm); color: var(--ink); }
+.aj input, .aj textarea {
+  font: inherit; font-size: var(--fs-sm); color: var(--gray-1); padding: 0 12px; height: 40px;
+  border: 1px solid var(--lilac-25); border-radius: 8px; outline: 0; background: #fff;
+}
+.aj textarea { height: auto; padding: 10px 12px; resize: vertical; }
+.aj input:focus, .aj textarea:focus { border-color: var(--primary); }
 .dia__linha.is-clicavel { cursor: pointer; transition: background .15s; }
 .dia__linha.is-clicavel:hover { background: #f5f3ff; }
 .dia--incompleto .dia__linha.is-clicavel:hover { background: #ffeeec; }

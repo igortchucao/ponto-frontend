@@ -43,6 +43,8 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - Tarefas: uma ativa por vez; play em outra pausa a atual. Play fora da jornada (entrada ou volta pendente) abre o registro de ponto; fechar sem registrar desfaz o play. Saída almoço e saída pausam a tarefa ativa. Após as 4 batidas o play fica bloqueado.
 - Horas trabalhadas do dia = união do tempo com ponto aberto e do tempo com tarefa ativa (sem contar duas vezes).
 - Banco de horas só recebe o que passar de 8h no dia.
+- Tolerância CLT (art. 58 §1º): diferença de até 10 min no dia vale 0. Atraso = entrada após 08:10.
+- Minha jornada: a linha de hoje usa as batidas reais do Meu ponto. Dia com batida faltando tem "Solicitar ajuste" na própria linha; o pedido deixa o dia como "Ajuste pendente" até o gestor aprovar.
 
 ## Exploração CLT/PJ (não vai para o produto final)
 - Toggle no topo de todas as telas. PJ (ME/MEI) não tem ponto nem banco: some o card Meu ponto, as horas vêm só das tarefas e o play inicia direto.

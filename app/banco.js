@@ -22,7 +22,7 @@
     ['2026-11-11', 'Consulta médica sem atestado', 'debito', -h(3, 10)],
   ];
   const VENCIMENTOS = [['2027-01-15', h(8)], ['2027-03-30', h(10, 30)], ['2027-05-31', h(13, 42)]];
-  const TIPOS = { saldo: 'Saldo inicial', credito: 'Crédito', debito: 'Débito', compensacao: 'Compensação' };
+  const TIPOS = { saldo: 'Saldo inicial', credito: 'Crédito', debito: 'Débito', compensacao: 'Débito' };
 
   const dataBR = iso => new Date(iso + 'T12:00').toLocaleDateString('pt-BR');
 
@@ -49,7 +49,7 @@
       <div class="extrato__linha">
         <span data-rotulo="Data">${dataBR(l.data)}</span>
         <span class="extrato__desc">${l.desc}</span>
-        <span><span class="chip chip--${l.tipo}">${TIPOS[l.tipo]}</span></span>
+        <span><span class="chip chip--${l.tipo === 'compensacao' ? 'debito' : l.tipo}">${TIPOS[l.tipo]}</span></span>
         <span data-rotulo="Horas" class="${l.min >= 0 ? 'positive' : 'negative'}">${l.tipo === 'saldo' ? dur(l.min).slice(1) : dur(l.min)}</span>
         <span data-rotulo="Saldo" class="extrato__saldo">${dur(l.saldo)}</span>
       </div>`).join("") + '<div class="extrato__linha extrato__linha--vazia" aria-hidden="true"></div>'.repeat(POR_PAGINA - vis.length) : '<p class="vazio muted">Nenhum lançamento deste tipo.</p>';

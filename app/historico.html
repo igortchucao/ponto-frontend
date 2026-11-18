@@ -105,16 +105,17 @@
         <label class="filtro"><input type="checkbox" id="so-pendencias"> Mostrar só pendências</label>
       </div>
       <div class="lista__cab" aria-hidden="true">
-        <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Saldo</span><span>Status</span><span></span>
+        <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Diferença</span><span>Status</span><span></span>
       </div>
       <div id="dias"></div>
       <!-- rodape: legenda dos status a esquerda, paginas a direita -->
       <div class="lista__rodape">
   <div class="legenda">
-          <span><i class="st st--ok"></i>OK</span>
+          <span><i class="st st--ok"></i>Completo</span>
           <span><i class="st st--andamento"></i>Em andamento</span>
-          <span><i class="st st--atraso"></i>Atraso</span>
-          <span><i class="st st--incompleto"></i>Incompleto</span>
+          <span><i class="st st--atraso"></i>Atraso ou saída antecipada</span>
+          <span><i class="st st--incompleto"></i>Falta batida</span>
+          <span><i class="st st--ajuste"></i>Ajuste pendente</span>
           <span><i class="st st--feriado"></i>Feriado</span>
           <span><i class="st st--folga"></i>Folga</span>
         </div>
@@ -158,7 +159,29 @@
   <button class="btn btn--primary btn--block" id="comp-baixar">Baixar PDF</button>
 </dialog>
 
+<dialog class="modal modal--ajuste" id="modal-ajuste" aria-labelledby="aj-titulo">
+  <div class="modal__head">
+    <div>
+      <h2 class="modal__title" id="aj-titulo">Solicitar ajuste</h2>
+      <p class="muted" id="aj-sub"></p>
+    </div>
+    <button class="modal__close" id="aj-fechar" type="button" aria-label="Fechar">&times;</button>
+  </div>
+  <form class="aj" id="aj-form">
+    <div class="aj__linha">
+      <div class="aj__campo"><span class="aj__rotulo">Batida que faltou</span><strong id="aj-batida"></strong></div>
+      <label class="aj__campo" for="aj-hora"><span class="aj__rotulo">Horário</span><input type="time" id="aj-hora" required></label>
+    </div>
+    <label class="aj__campo" for="aj-motivo"><span class="aj__rotulo">Motivo</span>
+      <textarea id="aj-motivo" rows="3" maxlength="200" required placeholder="Ex.: esqueci de registrar a saída"></textarea>
+    </label>
+    <p class="muted xs">O pedido vai para o seu gestor. Até a aprovação, o dia fica como Ajuste pendente.</p>
+    <button class="btn btn--primary btn--block" type="submit">Enviar pedido</button>
+  </form>
+</dialog>
+
 <script src="comum.js"></script>
+<script src="registro.js"></script>
 <script src="banco.js"></script>
 <script src="historico.js"></script>
 </body>
