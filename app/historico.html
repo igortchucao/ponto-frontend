@@ -16,7 +16,6 @@
       <div class="logo"></div>
       <nav class="nav">
         <a class="nav__item" href="index.html"><span class="nav__ico" style="--ico:url(assets/nav-inicio.svg)" aria-hidden="true"></span><span>Início</span></a>
-        <a class="nav__item" href="escala.html" data-clt><span class="nav__ico" style="--ico:url(assets/nav-meu-ponto.svg)" aria-hidden="true"></span><span>Escala e banco de horas</span></a>
         <a class="nav__item is-active" href="historico.html" data-clt aria-current="page"><span class="nav__ico" style="--ico:url(assets/nav-jornada.svg)" aria-hidden="true"></span><span>Minha jornada</span></a>
         <a class="nav__item" href="tarefas.html"><span class="nav__ico" style="--ico:url(assets/nav-tarefas.svg)" aria-hidden="true"></span><span>Minhas tarefas</span></a>
         <a class="nav__item" href="#" data-clt><span class="nav__ico" style="--ico:url(assets/nav-ausencias.svg)" aria-hidden="true"></span><span>Ausências e folgas</span></a>
@@ -31,7 +30,7 @@
 
   <main class="main">
     <header class="page-head">
-      <h1 class="page-title">Histórico de registros</h1>
+      <h1 class="page-title">Minha jornada</h1>
       <div class="page-head__acoes">
         <!-- EXPLORACAO: toggle CLT/PJ so para testar a interface; nao entra no produto final -->
       <div class="modo" role="group" aria-label="Tipo de contrato (exploração)">
@@ -49,6 +48,19 @@
 
     <section data-clt class="resumo" id="resumo" aria-label="Resumo do período"></section>
 
+    <!-- Jornada contratada: contexto para ler atrasos, previstas e saldo -->
+    <section data-clt class="card faixa" aria-label="Sua jornada contratada e regras">
+      <div class="faixa__item faixa__item--destaque">
+        <span class="badge-icon"><img src="assets/relogio.svg" alt=""></span>
+        <div><span class="muted xs">Jornada contratada</span><strong>Seg a sex · 08:00 – 17:00</strong></div>
+      </div>
+      <div class="faixa__item"><span class="muted xs">Intervalo</span><strong>1h · 12:00 – 13:00</strong></div>
+      <div class="faixa__item"><span class="muted xs">Carga semanal</span><strong>40h</strong></div>
+      <div class="faixa__item"><span class="muted xs">Tolerância de atraso</span><strong>10 min</strong></div>
+      <div class="faixa__item"><span class="muted xs">Hora extra</span><strong>Vai para o banco</strong></div>
+      <div class="faixa__item"><span class="muted xs">Adicional noturno</span><strong>22:00 – 05:00</strong></div>
+    </section>
+
     <section class="card lista" data-clt>
       <div class="lista__topo">
         <div class="card__titulos"><h2 class="card__title">Registros por dia</h2><span class="card__sub">Clique em um dia para ver as batidas e os comprovantes</span></div>
@@ -65,6 +77,51 @@
         <span><i class="st st--incompleto"></i>Incompleto</span>
         <span><i class="st st--feriado"></i>Feriado</span>
         <span><i class="st st--folga"></i>Folga</span>
+      </div>
+    </section>
+
+    <!-- Banco de horas: saldo geral e extrato (antes na tela Escala e banco de horas) -->
+    <section class="card banco" id="banco" data-clt>
+      <div class="banco__topo">
+        <div class="card__head"><span class="badge-icon"><img src="assets/banco-horas.svg" alt=""></span><div class="card__titulos"><h2 class="card__title">Banco de horas</h2><span class="card__sub">Acumulado de todos os meses · não muda com o mês selecionado</span></div></div>
+        <div class="abas" role="tablist" aria-label="Banco de horas">
+          <button class="aba is-ativa" role="tab" id="aba-saldo" aria-selected="true" aria-controls="painel-saldo">Saldo</button>
+          <button class="aba" role="tab" id="aba-extrato" aria-selected="false" aria-controls="painel-extrato" tabindex="-1">Extrato</button>
+        </div>
+      </div>
+
+      <div class="painel" role="tabpanel" id="painel-saldo" aria-labelledby="aba-saldo">
+        <div class="saldo">
+          <div class="saldo__principal">
+            <h3 class="saldo__tit">Saldo atual</h3>
+            <strong class="info__saldo positive" id="saldo-total"></strong>
+            <span class="muted xs">Atualizado com as batidas de hoje</span>
+            <button class="btn btn--primary btn--auto" disabled title="Em breve">Solicitar folga com banco</button>
+          </div>
+          <div class="saldo__bloco">
+            <h3 class="saldo__tit">Este mês</h3>
+            <ul class="info__lista" id="saldo-mes"></ul>
+          </div>
+          <div class="saldo__bloco">
+            <h3 class="saldo__tit">Vencimentos</h3>
+            <ul class="info__lista" id="vencimentos"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="painel" role="tabpanel" id="painel-extrato" aria-labelledby="aba-extrato" hidden>
+        <div class="lista__topo lista__topo--fino">
+          <span class="muted">Lançamentos do mais recente para o mais antigo</span>
+          <label class="filtro">
+            <select id="filtro-tipo" aria-label="Filtrar por tipo">
+              <option value="">Todos os lançamentos</option>
+              <option value="credito">Só créditos</option>
+              <option value="debito">Só débitos</option>
+            </select>
+          </label>
+        </div>
+        <div class="extrato__cab" aria-hidden="true"><span>Data</span><span>Descrição</span><span>Tipo</span><span>Horas</span><span>Saldo</span></div>
+        <div id="extrato"></div>
       </div>
     </section>
     <!-- PJ: a pagina depende de ponto, que o contrato PJ nao tem -->
@@ -98,6 +155,7 @@
 </dialog>
 
 <script src="comum.js"></script>
+<script src="banco.js"></script>
 <script src="historico.js"></script>
 </body>
 </html>

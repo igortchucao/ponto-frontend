@@ -18,7 +18,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 ## Rodar e ver
 - Código em `app/` – HTML, CSS e JS puro, sem build nem dependências.
 - Servidor local com recarga automática: `node app/servidor.js` → http://localhost:8125
-- Telas: `index.html` (Início), `tarefas.html` (Minhas tarefas), `historico.html` (Minha jornada), `escala.html` (Escala e banco de horas).
+- Telas: `index.html` (Início), `tarefas.html` (Minhas tarefas), `historico.html` (Minha jornada: registros por dia, jornada contratada e banco de horas). `escala.html` só redireciona para `historico.html#banco`.
 
 ## Arquivos
 - `styles.css` – todos os estilos e tokens (`:root`).
@@ -26,7 +26,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - `registro.js` – batidas do dia (salvas no localStorage por dia) e modal de registro com câmera.
 - `tarefas.js` – tabela de tarefas com play/pause e cronômetro.
 - `app.js` – só do Início: calendário, card Minhas horas, pendências.
-- `historico.js`, `escala.js` – das respectivas telas.
+- `historico.js` – resumo e registros por dia de Minha jornada; `banco.js` – saldo, vencimentos e extrato do banco de horas na mesma tela.
 - Dados são de exemplo (PROTOTIPO nos comentários); no produto virão da API.
 
 ## Design system

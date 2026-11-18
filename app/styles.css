@@ -367,6 +367,10 @@ a { text-decoration: none; color: inherit; }
 
 .resumo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .resumo__item { display: flex; flex-direction: column; gap: 4px; padding: 20px; }
+.resumo__item--link { text-decoration: none; transition: border-color .15s; }
+.resumo__item--link:hover { border-color: var(--primary); }
+.resumo__item--link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.banco { margin-top: 16px; scroll-margin-top: 16px; }
 .resumo__valor { font-size: var(--fs-lg); font-weight: 700; color: var(--gray-1); font-variant-numeric: tabular-nums; }
 .positive { color: var(--green); }
 .negative { color: #c0392b; }
