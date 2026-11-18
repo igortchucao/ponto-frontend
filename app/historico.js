@@ -130,12 +130,12 @@ function renderDias(dias) {
     const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}" hidden>
       <div class="dia__det-cards">
       ${d.batidas.map((v, k) => `<div class="det">
-        <div class="det__info">
+        <div class="det__topo">
           <strong>${BATIDAS[k]} - ${hm(v)}</strong>
-          <span class="muted xs">Reconhecimento facial · App web${k === 0 && d.atrasoMin ? ` · <span class="warn">${d.atrasoMin} min de atraso</span>` : ''}</span>
-          ${d.obs[k] ? `<span class="det__obs" title="${d.obs[k]}">“${d.obs[k]}”</span>` : ''}
+          <button class="link" data-comp="${d.data.toISOString()}|${k}">Ver comprovante</button>
         </div>
-        <button class="link" data-comp="${d.data.toISOString()}|${k}">Ver comprovante</button>
+        <span class="det__meta">Reconhecimento facial · App web${k === 0 && d.atrasoMin ? ` · <span class="warn">${d.atrasoMin} min de atraso</span>` : ''}</span>
+        ${d.obs[k] ? `<span class="det__obs" title="${d.obs[k]}">“${d.obs[k]}”</span>` : ''}
       </div>`).join('')}
       </div>
       ${acaoDet ? `<div class="dia__det-acao">${acaoDet}</div>` : ''}
