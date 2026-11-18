@@ -366,8 +366,16 @@ a { text-decoration: none; color: inherit; }
 /* Paginacao de tabelas (extrato do banco) */
 .pag { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 16px; border-top: 1px solid var(--lilac-25); }
 .pag[hidden] { display: none; }
-.pag__btns { display: flex; gap: 4px; }
-.pag__info { font-size: var(--fs-sm); color: var(--ink-60); font-variant-numeric: tabular-nums; }
+.pag__btns { display: flex; align-items: center; gap: 4px; }
+/* setas: icone centrado no botao e na mesma linha do numero */
+.pag__btn { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.pag__btn:hover:not(:disabled) { background: var(--lilac-10); }
+.pag__btn:disabled { color: var(--gray-4); cursor: default; }
+.pag__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pag--embutida { border-top: 0; padding: 0; margin-left: auto; }
+.lista__rodape { display: flex; align-items: center; gap: 16px; padding: 4px 16px 4px 20px; min-height: 41px; border-top: 1px solid var(--lilac-25); }
+.lista__rodape .legenda { border-top: 0; padding: 8px 0; }
+.pag__info { font-size: var(--fs-sm); line-height: 32px; color: var(--ink-60); font-variant-numeric: tabular-nums; }
 .mes__nome { min-width: 150px; text-align: center; font-size: var(--fs-sm); color: var(--ink); }
 .btn--auto { width: auto; height: 40px; font-size: var(--fs-sm); }
 

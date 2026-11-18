@@ -48,10 +48,23 @@ function diasDoMes() {
   return lista.reverse(); // mais recente primeiro
 }
 
+// 10 dias por pagina; trocar de mes ou de filtro volta para a primeira
+const POR_PAGINA = 10;
+let pagina = 1;
+const pag = document.getElementById('dias-pag');
+
 function renderDias(dias) {
   const soPend = document.getElementById('so-pendencias').checked;
   const alvo = document.getElementById('dias');
-  const visiveis = soPend ? dias.filter(d => ['incompleto', 'atraso'].includes(d.status)) : dias;
+  const filtrados = soPend ? dias.filter(d => ['incompleto', 'atraso'].includes(d.status)) : dias;
+  const total = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA));
+  pagina = Math.min(pagina, total);
+  pag.hidden = total < 2;
+  pag.querySelector('.pag__info').textContent = `${pagina} de ${total}`;
+  pag.querySelector('.pag__info').setAttribute('aria-label', `Página ${pagina} de ${total}`);
+  pag.querySelector('[data-pag=ant]').disabled = pagina === 1;
+  pag.querySelector('[data-pag=prox]').disabled = pagina === total;
+  const visiveis = filtrados.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
   if (!visiveis.length) { alvo.innerHTML = '<p class="vazio muted">Nenhuma pendência neste período.</p>'; return; }
 
   alvo.innerHTML = visiveis.map((d, i) => {
@@ -104,9 +117,15 @@ function render() {
 }
 
 // Navegacao de meses
-document.getElementById('mes-ant').addEventListener('click', () => { if (--mes < 0) { mes = 11; ano--; } render(); });
-document.getElementById('mes-prox').addEventListener('click', () => { if (++mes > 11) { mes = 0; ano++; } render(); });
-document.getElementById('so-pendencias').addEventListener('change', render);
+document.getElementById('mes-ant').addEventListener('click', () => { if (--mes < 0) { mes = 11; ano--; } pagina = 1; render(); });
+document.getElementById('mes-prox').addEventListener('click', () => { if (++mes > 11) { mes = 0; ano++; } pagina = 1; render(); });
+document.getElementById('so-pendencias').addEventListener('change', () => { pagina = 1; render(); });
+pag.addEventListener('click', e => {
+  const b = e.target.closest('[data-pag]');
+  if (!b || b.disabled) return;
+  pagina += b.dataset.pag === 'prox' ? 1 : -1;
+  render();
+});
 document.getElementById('exportar').addEventListener('click', () => window.print());
 
 // Expandir dia e abrir comprovante (delegacao: a lista e re-renderizada)

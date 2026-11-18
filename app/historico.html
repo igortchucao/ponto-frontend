@@ -91,8 +91,8 @@
         <nav class="pag" id="extrato-pag" aria-label="Páginas do extrato">
           <span class="pag__info" aria-live="polite"></span>
           <div class="pag__btns">
-            <button class="mes__btn" type="button" data-pag="ant" aria-label="Página anterior">&#8249;</button>
-            <button class="mes__btn" type="button" data-pag="prox" aria-label="Próxima página">&#8250;</button>
+            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           </div>
         </nav>
       </div>
@@ -108,13 +108,23 @@
         <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Saldo</span><span>Status</span><span></span>
       </div>
       <div id="dias"></div>
-      <div class="legenda">
-        <span><i class="st st--ok"></i>OK</span>
-        <span><i class="st st--andamento"></i>Em andamento</span>
-        <span><i class="st st--atraso"></i>Atraso</span>
-        <span><i class="st st--incompleto"></i>Incompleto</span>
-        <span><i class="st st--feriado"></i>Feriado</span>
-        <span><i class="st st--folga"></i>Folga</span>
+      <!-- rodape: legenda dos status a esquerda, paginas a direita -->
+      <div class="lista__rodape">
+  <div class="legenda">
+          <span><i class="st st--ok"></i>OK</span>
+          <span><i class="st st--andamento"></i>Em andamento</span>
+          <span><i class="st st--atraso"></i>Atraso</span>
+          <span><i class="st st--incompleto"></i>Incompleto</span>
+          <span><i class="st st--feriado"></i>Feriado</span>
+          <span><i class="st st--folga"></i>Folga</span>
+        </div>
+        <nav class="pag pag--embutida" id="dias-pag" aria-label="Páginas dos registros">
+          <span class="pag__info" aria-live="polite"></span>
+          <div class="pag__btns">
+            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </nav>
       </div>
     </section>
 
