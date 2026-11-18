@@ -49,7 +49,7 @@
       <div class="extrato__linha">
         <span data-rotulo="Data">${dataBR(l.data)}</span>
         <span class="extrato__desc">${l.desc}</span>
-        <span><span class="tag-st tag-st--${l.tipo === 'compensacao' ? 'debito' : l.tipo}"><i class="tag-st__dot" aria-hidden="true"></i>${TIPOS[l.tipo]}</span></span>
+        <span><span class="tag-st tag-st--${l.tipo === 'compensacao' ? 'debito' : l.tipo}">${TIPOS[l.tipo]}</span></span>
         <span data-rotulo="Horas" class="${l.min >= 0 ? 'positive' : 'negative'}">${l.tipo === 'saldo' ? dur(l.min).slice(1) : dur(l.min)}</span>
         <span data-rotulo="Saldo" class="extrato__saldo">${dur(l.saldo)}</span>
       </div>`).join("") + '<div class="extrato__linha extrato__linha--vazia" aria-hidden="true"></div>'.repeat(POR_PAGINA - vis.length) : '<p class="vazio muted">Nenhum lançamento deste tipo.</p>';
