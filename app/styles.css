@@ -362,6 +362,11 @@ a { text-decoration: none; color: inherit; }
 .mes { display: flex; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--lilac-25); border-radius: 8px; height: 40px; padding: 0 4px; }
 .mes__btn { width: 32px; height: 32px; border-radius: 8px; background: transparent; font-size: 22px; color: var(--ink); }
 .mes__btn:hover:not(:disabled) { background: var(--lilac-10); }
+.mes__btn:disabled { color: var(--gray-4); cursor: default; }
+/* Paginacao de tabelas (extrato do banco) */
+.pag { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--lilac-25); }
+.pag[hidden] { display: none; }
+.pag__btns { display: flex; gap: 4px; }
 .mes__nome { min-width: 150px; text-align: center; font-size: var(--fs-sm); color: var(--ink); }
 .btn--auto { width: auto; height: 40px; font-size: var(--fs-sm); }
 

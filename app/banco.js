@@ -34,19 +34,36 @@
     `<li><span class="muted">Vence em ${dataBR(d)}</span><span>${dur(m).slice(1)}</span></li>`).join('');
 
   // Extrato (mais recente primeiro)
+  // 8 lancamentos por pagina; o filtro volta para a primeira pagina
+  const POR_PAGINA = 8;
+  let pagina = 1;
+  const pag = document.getElementById("extrato-pag");
   function renderExtrato() {
-    const f = document.getElementById('filtro-tipo').value;
-    const itens = comSaldo.slice().reverse().filter(l => !f || l.tipo === f || (f === 'debito' && l.tipo === 'compensacao'));
-    document.getElementById('extrato').innerHTML = itens.map(l => `
+    const f = document.getElementById("filtro-tipo").value;
+    const itens = comSaldo.slice().reverse().filter(l => !f || l.tipo === f || (f === "debito" && l.tipo === "compensacao"));
+    const total = Math.max(1, Math.ceil(itens.length / POR_PAGINA));
+    pagina = Math.min(pagina, total);
+    const ini = (pagina - 1) * POR_PAGINA, vis = itens.slice(ini, ini + POR_PAGINA);
+    document.getElementById("extrato").innerHTML = vis.length ? vis.map(l => `
       <div class="extrato__linha">
         <span data-rotulo="Data">${dataBR(l.data)}</span>
         <span class="extrato__desc">${l.desc}</span>
         <span><span class="chip chip--${l.tipo}">${TIPOS[l.tipo]}</span></span>
         <span data-rotulo="Horas" class="${l.min >= 0 ? 'positive' : 'negative'}">${l.tipo === 'saldo' ? dur(l.min).slice(1) : dur(l.min)}</span>
         <span data-rotulo="Saldo" class="extrato__saldo">${dur(l.saldo)}</span>
-      </div>`).join('');
+      </div>`).join("") : '<p class="vazio muted">Nenhum lançamento deste tipo.</p>';
+    pag.hidden = total < 2;
+    pag.querySelector(".pag__info").textContent = `${ini + 1}–${ini + vis.length} de ${itens.length} lançamentos · página ${pagina} de ${total}`;
+    pag.querySelector("[data-pag=ant]").disabled = pagina === 1;
+    pag.querySelector("[data-pag=prox]").disabled = pagina === total;
   }
-  document.getElementById('filtro-tipo').addEventListener('change', renderExtrato);
+  pag.addEventListener("click", e => {
+    const b = e.target.closest("[data-pag]");
+    if (!b || b.disabled) return;
+    pagina += b.dataset.pag === "prox" ? 1 : -1;
+    renderExtrato();
+  });
+  document.getElementById("filtro-tipo").addEventListener("change", () => { pagina = 1; renderExtrato(); });
   renderExtrato();
 
   // Resumo do mes atual
