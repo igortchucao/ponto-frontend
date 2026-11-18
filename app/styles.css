@@ -481,11 +481,11 @@ a { text-decoration: none; color: inherit; }
 /* acao do dia: alinhada a direita, sob a seta de abrir a linha */
 .dia__det-acao { flex-shrink: 0; margin-left: auto; display: flex; align-items: center; }
 .dia__det-nota { font-size: var(--fs-sm); color: var(--primary-dark); }
-.det { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--lilac-25); border-radius: 10px; background: #fff; }
-.det__foto { width: 40px; height: 40px; border-radius: 50%; background: var(--lilac-25); flex-shrink: 0; overflow: hidden; }
-.det__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.det__info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: var(--fs-sm); color: var(--ink); }
-.det__obs { font-size: var(--fs-xs); color: var(--ink-60); font-style: italic; }
+.det { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--lilac-25); border-radius: 10px; background: #fff; }
+.det__info { display: flex; flex-direction: column; gap: 0; flex: 1; min-width: 0; font-size: var(--fs-sm); color: var(--ink); }
+.det__info strong { white-space: nowrap; }
+.det__info > .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* uma linha: card mais baixo */
+.det__obs { font-size: var(--fs-xs); color: var(--ink-60); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .det--alerta { grid-column: 1 / -1; justify-content: space-between; background: #fff6f5; border-color: #f3c4bd; color: #c0392b; font-size: var(--fs-sm); font-weight: 600; }
 .link { background: none; color: var(--primary); font-size: var(--fs-sm); font-weight: 600; padding: 4px; white-space: nowrap; }
 .link:hover { text-decoration: underline; }
