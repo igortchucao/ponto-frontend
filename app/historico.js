@@ -139,7 +139,7 @@ function renderDias(dias) {
         ${cel}
         <span class="dia__total" data-rotulo="Total">${total}</span>
         <span class="dia__saldo" data-rotulo="Diferença">${saldo}</span>
-        <span class="dia__status">${semDados ? '' : `<span class="dia__st"><i class="st st--${d.status}"></i>${rotulo}</span>`}</span>
+        <span class="dia__status">${semDados ? '' : `<span class="tag-st tag-st--${d.status}"><i class="tag-st__dot" aria-hidden="true"></i>${rotulo}</span>`}</span>
         ${expande ? `<button class="dia__toggle" aria-expanded="false" aria-controls="det-${i}" aria-label="Ver detalhes do dia ${data}"><img src="assets/seta.svg" alt=""></button>` : '<span></span>'}
       </div>
       ${detalhes}
