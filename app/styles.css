@@ -436,6 +436,8 @@ a { text-decoration: none; color: inherit; }
 .tag-st--incompleto { --c: #c0392b; --c-ink: #a5281b; }
 .tag-st--pendente { --c: #e0a020; --c-ink: #8a5300; }
 .tag-st--solicitado { --c: #2f7fc1; --c-ink: #1f5f96; }
+.tag-st--credito { --c: #018b1d; --c-ink: #00650f; }
+.tag-st--debito { --c: #c0392b; --c-ink: #a5281b; }
 .dia__status { flex-wrap: wrap; gap: 2px 12px; }
 .dia__b.pedido { color: var(--primary); font-style: italic; }
 /* Pedido de ajuste */
@@ -576,11 +578,6 @@ a { text-decoration: none; color: inherit; }
 .extrato__linha--vazia { border-bottom-color: transparent; }
 .extrato__desc { color: var(--ink); }
 .extrato__saldo { font-weight: 600; color: var(--ink); }
-.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; }
-.chip--credito { background: var(--green-tag-bg); color: var(--green-tag-ink); }
-.chip--debito { background: #fde4e1; color: #a5281b; }
-.chip--compensacao { background: #fdf0d5; color: #8a5300; }
-.chip--saldo { background: var(--lilac-10); color: var(--lilac-ink); }
 
 @media (max-width: 1100px) {
   .saldo { grid-template-columns: 1fr 1fr; }
