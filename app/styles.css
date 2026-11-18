@@ -389,9 +389,11 @@ a { text-decoration: none; color: inherit; }
 
 /* colunas: dia | 4 batidas | total | saldo | status | expandir */
 .lista__cab, .dia__linha {
-  display: grid; align-items: center; gap: 12px; padding: 0 20px;
-  grid-template-columns: minmax(150px, 1.4fr) repeat(4, minmax(64px, 1fr)) minmax(90px, 1fr) minmax(100px, 1fr) minmax(130px, 1.2fr) 36px;
+  /* Tabelas: tudo alinhado a esquerda; colunas de dado com largura fixa e uma coluna flexivel absorve a sobra */
+  display: grid; align-items: center; gap: 24px; padding: 0 20px;
+  grid-template-columns: 150px repeat(4, 112px) 104px 104px minmax(140px, 1fr) 36px;
 }
+.lista__cab span, .extrato__cab span, .tarefas__cab span { white-space: nowrap; }
 .lista__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
   text-transform: uppercase; letter-spacing: .04em; border-top: 1px solid var(--lilac-25); border-bottom: 1px solid var(--lilac-25);
@@ -524,14 +526,13 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid var(--lilac-25); background: #fff; color: var(--ink);
 }
 .extrato__cab, .extrato__linha {
-  display: grid; align-items: center; gap: 12px; padding: 0 20px;
-  grid-template-columns: 120px minmax(200px, 2fr) 150px 120px 120px;
+  display: grid; align-items: center; gap: 24px; padding: 0 20px;
+  grid-template-columns: 104px minmax(240px, 1fr) 140px 120px 120px;
 }
 .extrato__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
   text-transform: uppercase; letter-spacing: .04em; border-top: 1px solid var(--lilac-25); border-bottom: 1px solid var(--lilac-25);
 }
-.extrato__cab span:nth-child(n+4), .extrato__linha > span:nth-child(n+4) { text-align: right; }
 .extrato__linha { min-height: 44px; padding-block: 6px; border-bottom: 1px solid var(--lilac-25); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .extrato__linha:last-child { border-bottom: 0; }
 .extrato__linha--vazia { border-bottom-color: transparent; }
@@ -580,15 +581,13 @@ a { text-decoration: none; color: inherit; }
 .tarefas__ativa strong { color: var(--ink); }
 .tarefas__ativa.is-aviso { color: #c26a00; font-weight: 600; }
 .tarefas__cab, .tarefa {
-  display: grid; align-items: center; gap: 12px; padding: 0 20px;
-  grid-template-columns: minmax(240px, 1fr) 120px 140px 64px 130px;
+  display: grid; align-items: center; gap: 24px; padding: 0 20px;
+  grid-template-columns: minmax(240px, 1fr) 120px 140px 64px 120px;
 }
 .tarefas__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
   text-transform: uppercase; letter-spacing: .04em; border-top: 1px solid var(--lilac-25); border-bottom: 1px solid var(--lilac-25);
 }
-.tarefas__cab span:nth-child(4) { text-align: center; }
-.tarefas__cab span:nth-child(5), .tarefa__horas { text-align: right; }
 .tarefas__lista { list-style: none; padding: 0; margin: 0; }
 .tarefa { min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--lilac-25); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; transition: background .15s; }
 .tarefa:last-child { border-bottom: 0; }
@@ -600,7 +599,7 @@ a { text-decoration: none; color: inherit; }
 .tarefa__prazo small { font-size: var(--fs-xs); font-weight: 600; }
 .prazo--atrasada { color: #a5281b; }
 .prazo--hoje { color: #c26a00; }
-.tarefa__acao { display: flex; justify-content: center; }
+.tarefa__acao { display: flex; }
 .play {
   width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
   display: flex; align-items: center; justify-content: center;

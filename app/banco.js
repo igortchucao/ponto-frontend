@@ -40,7 +40,8 @@
   const pag = document.getElementById("extrato-pag");
   function renderExtrato() {
     const f = document.getElementById("filtro-tipo").value;
-    const itens = comSaldo.slice().reverse().filter(l => !f || l.tipo === f || (f === "debito" && l.tipo === "compensacao"));
+    // o saldo inicial entra na conta do saldo, mas nao aparece como lancamento
+    const itens = comSaldo.slice().reverse().filter(l => l.tipo !== "saldo" && (!f || l.tipo === f || (f === "debito" && l.tipo === "compensacao")));
     const total = Math.max(1, Math.ceil(itens.length / POR_PAGINA));
     pagina = Math.min(pagina, total);
     const ini = (pagina - 1) * POR_PAGINA, vis = itens.slice(ini, ini + POR_PAGINA);
