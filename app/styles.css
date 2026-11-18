@@ -438,6 +438,8 @@ a { text-decoration: none; color: inherit; }
 .tag-st--solicitado { --c: #2f7fc1; --c-ink: #1f5f96; }
 .tag-st--credito { --c: #018b1d; --c-ink: #00650f; }
 .tag-st--debito { --c: #c0392b; --c-ink: #a5281b; }
+.tag-st--atencao { --c: #e0a020; --c-ink: #8a5300; }
+.tag-st--urgente { --c: #c0392b; --c-ink: #a5281b; }
 .dia__status { flex-wrap: wrap; gap: 2px 12px; }
 .dia__b.pedido { color: var(--primary); font-style: italic; }
 /* Pedido de ajuste */
@@ -632,10 +634,7 @@ a { text-decoration: none; color: inherit; }
 .tarefa__nome { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tarefa__nome strong { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tarefa__nome .muted { font-size: var(--fs-xs); }
-.tarefa__prazo { display: flex; flex-direction: column; line-height: 1.3; }
-.tarefa__prazo small { font-size: var(--fs-xs); font-weight: 600; }
-.prazo--atrasada { color: #a5281b; }
-.prazo--hoje { color: #c26a00; }
+.tarefa__prazo { display: flex; align-items: center; }
 .tarefa__acao { display: flex; }
 .play {
   width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
