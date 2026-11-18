@@ -704,9 +704,11 @@ a { text-decoration: none; color: inherit; }
 .modo__op[aria-pressed="true"] { background: var(--primary); color: #fff; }
 .modo__zerar { height: 40px; padding: 0 12px; border: 1px dashed var(--lilac-25); border-radius: 8px; background: transparent; font: inherit; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60); cursor: pointer; }
 .modo__zerar:hover { color: var(--primary); border-color: var(--primary); }
-.tarefas--pagina { overflow: hidden; display: flex; flex-direction: column; } /* altura definida pelo comum.js (preencher) */
-.tarefas--pagina .tarefas__lista { flex: 1; }
-.main:has(.tarefas--pagina) { padding-bottom: 0; } /* card termina junto com o menu lateral, sem rolagem */
+.tarefas--pagina { overflow: hidden; }
+/* tabela que preenche a tela (comum.js, ajustarLinhas com preencher): card ate o fim da tela, lista estica */
+.card--preenche { display: flex; flex-direction: column; }
+.card__preenche { flex: 1; }
+.main:has(.card--preenche) { padding-bottom: 0; } /* card termina junto com o menu lateral, sem rolagem */
 .modo__op:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important; }
 .modo-pj .horas { grid-column: 2 / span 2; }

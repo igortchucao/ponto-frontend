@@ -56,10 +56,16 @@ window.ajustarLinhas = function (lista, seletor, aoMudar, preencher) {
     if (preencher) {
       const alvo = innerHeight - 12 - (card.getBoundingClientRect().top + scrollY); // 12: mesma margem do menu lateral
       card.style.minHeight = alvo + "px";
+      card.classList.add("card--preenche"); lista.classList.add("card__preenche"); // lista estica, rodape no fim
       n = Math.max(5, Math.floor((alvo - fixos) / h));
     } else n = Math.max(5, Math.min(10, Math.floor((innerHeight - fixos - 32) / h))); // 32: respiro em volta do card
     if (n !== atual) { atual = n; aoMudar(n); }
   };
   addEventListener("resize", () => { clearTimeout(t); t = setTimeout(calc, 150); });
+  // preencher: o topo do card muda se algo acima mudar de altura (ex.: aba Extrato do banco de horas)
+  if (preencher && window.ResizeObserver) {
+    const card = lista.closest(".card"), ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(calc, 50); });
+    for (let el = card && card.previousElementSibling; el; el = el.previousElementSibling) ro.observe(el);
+  }
   calc();
 };

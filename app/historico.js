@@ -234,7 +234,8 @@ modal.addEventListener('click', e => {
 // atalho "Resolver pendencias" da home ja abre filtrado
 if (location.hash === '#pendencias') document.getElementById('filtro-status').value = 'pendencias';
 render();
-window.ajustarLinhas(document.getElementById("dias"), ".dia", n => { POR_PAGINA = n; render(); });
+// tabela principal da tela: preenche a altura disponivel ate o fim da tela
+window.ajustarLinhas(document.getElementById("dias"), ".dia", n => { POR_PAGINA = n; render(); }, true);
 
 // Solicitar ajuste: o colaborador escolhe a batida, informa o horario correto e o motivo; o pedido vai para o gestor
 const modalAj = document.getElementById('modal-ajuste');
