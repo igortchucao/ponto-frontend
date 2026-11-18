@@ -99,7 +99,8 @@
     aplicar();
   });
   aplicar();
-  if (window.ajustarLinhas) window.ajustarLinhas(lista, ".tarefa:not([hidden]), .tarefa-vazia", n => { POR_PAGINA = n; aplicar(); });
+  // na tela Minhas tarefas a tabela preenche a altura toda; no Inicio fica entre 5 e 10 linhas
+  if (window.ajustarLinhas) window.ajustarLinhas(lista, ".tarefa:not([hidden]), .tarefa-vazia", n => { POR_PAGINA = n; aplicar(); }, !!lista.closest(".tarefas--pagina"));
 
   const status = document.getElementById("tarefa-ativa") || document.createElement("p");
   function render() {

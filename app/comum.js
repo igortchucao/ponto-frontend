@@ -42,7 +42,9 @@ window.addEventListener("load", () => {
 // Linhas por pagina conforme a altura da tela: quantas linhas cabem com o card inteiro visivel
 // (titulo, filtros, cabecalho e rodape), entre 5 e 10. Recalcula ao redimensionar a janela.
 // lista = container das linhas; seletor = uma linha (mede a altura real, que muda no celular).
-window.ajustarLinhas = function (lista, seletor, aoMudar) {
+// preencher: pagina dedicada a tabela (ex.: Minhas tarefas). O card vai do seu topo ate o fim da tela
+// (alinhado ao menu lateral) e cabem quantas linhas couberem, sem o limite de 10.
+window.ajustarLinhas = function (lista, seletor, aoMudar, preencher) {
   let atual = 0, t;
   const calc = () => {
     const card = lista.closest(".card"), linha = lista.querySelector(seletor);
@@ -50,7 +52,12 @@ window.ajustarLinhas = function (lista, seletor, aoMudar) {
     const h = linha.getBoundingClientRect().height;
     if (!h) return; // tabela escondida (ex.: modo PJ)
     const fixos = card.getBoundingClientRect().height - lista.getBoundingClientRect().height;
-    const n = Math.max(5, Math.min(10, Math.floor((innerHeight - fixos - 32) / h))); // 32: respiro em volta do card
+    let n;
+    if (preencher) {
+      const alvo = innerHeight - 12 - (card.getBoundingClientRect().top + scrollY); // 12: mesma margem do menu lateral
+      card.style.minHeight = alvo + "px";
+      n = Math.max(5, Math.floor((alvo - fixos) / h));
+    } else n = Math.max(5, Math.min(10, Math.floor((innerHeight - fixos - 32) / h))); // 32: respiro em volta do card
     if (n !== atual) { atual = n; aoMudar(n); }
   };
   addEventListener("resize", () => { clearTimeout(t); t = setTimeout(calc, 150); });
