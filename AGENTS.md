@@ -24,7 +24,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - `styles.css` – todos os estilos e tokens (`:root`).
 - `comum.js` – toggle CLT/PJ e botão "Zerar dia" (exploração, ver abaixo). Carregado em todas as telas.
 - `registro.js` – batidas do dia (salvas no localStorage por dia) e modal de registro com câmera.
-- `tarefas.js` – tabela de tarefas com play/pause e cronômetro.
+- `tarefas.js` – tabela de tarefas com play/pause, cronômetro, busca, filtros e paginação (10 por página).
 - `app.js` – só do Início: calendário, card Minhas horas, pendências.
 - `historico.js` – resumo e registros por dia de Minha jornada; `banco.js` – saldo, vencimentos e extrato do banco de horas na mesma tela.
 - Dados são de exemplo (PROTOTIPO nos comentários); no produto virão da API.

@@ -649,7 +649,8 @@ a { text-decoration: none; color: inherit; }
 }
 .tarefas__lista { list-style: none; padding: 0; margin: 0; }
 .tarefa { min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--lilac-25); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; transition: background .15s; }
-.tarefa:last-child { border-bottom: 0; }
+.tarefa-vazia { min-height: 58px; } /* mesma altura da linha com borda */
+.tarefa.is-ultima { border-bottom-color: transparent; } /* o rodape ja tem a linha */
 .tarefa.is-ativa { background: var(--lilac-10); box-shadow: inset 3px 0 0 var(--primary); }
 .tarefa__cod { color: var(--ink-60); }
 .tarefa__nome { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

@@ -214,6 +214,13 @@
         <div class="tarefas__cab" aria-hidden="true"><span>Código</span><span>Tarefa</span><span>Atribuída em</span><span>Entrega prevista</span><span>Ação</span><span>Horas na tarefa</span></div>
         <ul class="tarefas__lista" id="tarefas"></ul>
         <p class="vazio muted" id="tarefas-vazio" hidden>Nenhuma tarefa encontrada.</p>
+        <nav class="pag" id="tarefas-pag" aria-label="Páginas das tarefas">
+          <span class="pag__info" aria-live="polite"></span>
+          <div class="pag__btns">
+            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </nav>
       </section>
     </div>
   </main>

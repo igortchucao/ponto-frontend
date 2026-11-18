@@ -11,6 +11,14 @@
     { id: 4852, tipo: "Task", nome: "Revisar PR da tela de solicitações de ajuste", atrib: "2026-11-17", prazo: "2026-11-18", seg: 0 },
     { id: 4821, tipo: "User Story", nome: "Implementar login SSO com Azure AD", atrib: "2026-11-10", prazo: "2026-11-19", seg: 24000 },
     { id: 4840, tipo: "Task", nome: "Criar endpoint de exportação do arquivo AFD", atrib: "2026-11-13", prazo: "2026-11-21", seg: 3900 },
+    { id: 4858, tipo: "Bug", nome: "Ajustar fuso horário nas batidas offline", atrib: "2026-11-16", prazo: "2026-11-20", seg: 1800 },
+    { id: 4861, tipo: "Task", nome: "Documentar regras de tolerância CLT", atrib: "2026-11-14", prazo: "2026-11-24", seg: 0 },
+    { id: 4863, tipo: "User Story", nome: "Exibir saldo do banco de horas no app mobile", atrib: "2026-11-11", prazo: "2026-11-26", seg: 7200 },
+    { id: 4866, tipo: "Task", nome: "Criar testes do cálculo de horas extras", atrib: "2026-11-15", prazo: "2026-11-27", seg: 0 },
+    { id: 4870, tipo: "Bug", nome: "Corrigir paginação do extrato no Safari", atrib: "2026-11-17", prazo: "2026-11-25", seg: 0 },
+    { id: 4872, tipo: "Task", nome: "Revisar textos dos e-mails de notificação", atrib: "2026-11-18", prazo: "2026-12-01", seg: 0 },
+    { id: 4875, tipo: "User Story", nome: "Permitir anexar atestado na solicitação de ajuste", atrib: "2026-11-12", prazo: "2026-12-03", seg: 5400 },
+    { id: 4879, tipo: "Task", nome: "Atualizar dependências do backend", atrib: "2026-11-18", prazo: "2026-12-05", seg: 0 },
   ];
   const CHAVE = "ponto.tarefas";
   // estado no aparelho: so para o prototipo manter o cronometro entre recargas
@@ -51,25 +59,46 @@
   const busca = document.getElementById("busca-tarefas");
   const fSt = document.getElementById("filtro-tarefa-status");
   const fTipo = document.getElementById("filtro-tarefa-tipo");
-  if (busca) {
-    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    const vazio = document.getElementById("tarefas-vazio");
-    // tipos vem dos dados (Bug, Task, User Story...), em ordem alfabetica
-    if (fTipo) [...new Set(TAREFAS.map(t => t.tipo))].sort().forEach(tp => fTipo.add(new Option(tp, tp)));
-    const aplicar = () => {
-      const q = norm(busca.value.trim()).replace(/^#/, "");
-      const st = fSt ? fSt.value : "", tp = fTipo ? fTipo.value : "";
-      let n = 0;
-      lista.querySelectorAll(".tarefa").forEach(li => {
-        const t = TAREFAS.find(x => x.id === +li.dataset.id);
-        li.hidden = (q && !norm(`${t.nome} ${t.id}`).includes(q)) || (st && t.st !== st) || (tp && t.tipo !== tp);
-        if (!li.hidden) n++;
-      });
-      if (vazio) vazio.hidden = n > 0;
-    };
-    busca.addEventListener("input", aplicar);
-    [fSt, fTipo].forEach(f => f && f.addEventListener("change", aplicar));
+  // Paginacao: 10 linhas por pagina; linhas vazias completam a pagina (a tabela nao muda de altura)
+  const POR_PAGINA = 10;
+  let pagina = 1;
+  const pag = document.getElementById("tarefas-pag");
+  const vazio = document.getElementById("tarefas-vazio");
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  // tipos vem dos dados (Bug, Task, User Story...), em ordem alfabetica
+  if (fTipo) [...new Set(TAREFAS.map(t => t.tipo))].sort().forEach(tp => fTipo.add(new Option(tp, tp)));
+  function aplicar() {
+    const q = busca ? norm(busca.value.trim()).replace(/^#/, "") : "";
+    const st = fSt ? fSt.value : "", tp = fTipo ? fTipo.value : "";
+    const linhas = [...lista.querySelectorAll(".tarefa")];
+    const ok = linhas.filter(li => {
+      const t = TAREFAS.find(x => x.id === +li.dataset.id);
+      return !((q && !norm(`${t.nome} ${t.id}`).includes(q)) || (st && t.st !== st) || (tp && t.tipo !== tp));
+    });
+    const total = Math.max(1, Math.ceil(ok.length / POR_PAGINA));
+    pagina = Math.min(pagina, total);
+    const ini = (pagina - 1) * POR_PAGINA, vis = ok.slice(ini, ini + POR_PAGINA);
+    linhas.forEach(li => { li.hidden = !vis.includes(li); li.classList.toggle("is-ultima", vis.length === POR_PAGINA && li === vis[POR_PAGINA - 1]); });
+    lista.querySelectorAll(".tarefa-vazia").forEach(li => li.remove());
+    if (vis.length) lista.insertAdjacentHTML("beforeend", '<li class="tarefa-vazia" aria-hidden="true"></li>'.repeat(POR_PAGINA - vis.length));
+    if (vazio) vazio.hidden = ok.length > 0;
+    if (pag) {
+      pag.querySelector(".pag__info").textContent = `${pagina} de ${total}`;
+      pag.querySelector(".pag__info").setAttribute("aria-label", `Página ${pagina} de ${total}`);
+      pag.querySelector("[data-pag=ant]").disabled = pagina === 1;
+      pag.querySelector("[data-pag=prox]").disabled = pagina === total;
+    }
   }
+  const filtrar = () => { pagina = 1; aplicar(); };
+  if (busca) busca.addEventListener("input", filtrar);
+  [fSt, fTipo].forEach(f => f && f.addEventListener("change", filtrar));
+  if (pag) pag.addEventListener("click", e => {
+    const b = e.target.closest("[data-pag]");
+    if (!b || b.disabled) return;
+    pagina += b.dataset.pag === "prox" ? 1 : -1;
+    aplicar();
+  });
+  aplicar();
 
   const status = document.getElementById("tarefa-ativa") || document.createElement("p");
   function render() {
