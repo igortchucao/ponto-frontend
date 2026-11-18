@@ -51,7 +51,8 @@
         <span><span class="chip chip--${l.tipo}">${TIPOS[l.tipo]}</span></span>
         <span data-rotulo="Horas" class="${l.min >= 0 ? 'positive' : 'negative'}">${l.tipo === 'saldo' ? dur(l.min).slice(1) : dur(l.min)}</span>
         <span data-rotulo="Saldo" class="extrato__saldo">${dur(l.saldo)}</span>
-      </div>`).join("") : '<p class="vazio muted">Nenhum lançamento deste tipo.</p>';
+      </div>`).join("") + '<div class="extrato__linha extrato__linha--vazia" aria-hidden="true"></div>'.repeat(POR_PAGINA - vis.length) : '<p class="vazio muted">Nenhum lançamento deste tipo.</p>';
+    // linhas vazias completam a pagina: a tabela nao muda de altura entre paginas
     pag.hidden = total < 2;
     pag.querySelector(".pag__info").textContent = `${pagina} de ${total}`;
     pag.querySelector(".pag__info").setAttribute("aria-label", `Página ${pagina} de ${total}`);

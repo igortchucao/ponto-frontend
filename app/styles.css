@@ -364,7 +364,7 @@ a { text-decoration: none; color: inherit; }
 .mes__btn:hover:not(:disabled) { background: var(--lilac-10); }
 .mes__btn:disabled { color: var(--gray-4); cursor: default; }
 /* Paginacao de tabelas (extrato do banco) */
-.pag { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--lilac-25); }
+.pag { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 16px; border-top: 1px solid var(--lilac-25); }
 .pag[hidden] { display: none; }
 .pag__btns { display: flex; gap: 4px; }
 .pag__info { font-size: var(--fs-sm); color: var(--ink-60); font-variant-numeric: tabular-nums; }
@@ -534,6 +534,7 @@ a { text-decoration: none; color: inherit; }
 .extrato__cab span:nth-child(n+4), .extrato__linha > span:nth-child(n+4) { text-align: right; }
 .extrato__linha { min-height: 44px; padding-block: 6px; border-bottom: 1px solid var(--lilac-25); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .extrato__linha:last-child { border-bottom: 0; }
+.extrato__linha--vazia { border-bottom-color: transparent; }
 .extrato__desc { color: var(--ink); }
 .extrato__saldo { font-weight: 600; color: var(--ink); }
 .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; }
