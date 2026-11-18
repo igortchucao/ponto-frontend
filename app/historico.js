@@ -110,13 +110,15 @@ function renderDias(dias) {
       : d.saldo === 0 ? `<span class="muted"${d.naTolerancia ? ' title="Dentro da tolerância de 10 min (CLT art. 58)"' : ''}>0h 00min</span>`
       : `<span class="${d.saldo > 0 ? 'positive' : 'negative'}">${saldoTxt(d.saldo)}</span>`;
     const rotulo = d.status === 'incompleto' ? `Falta ${d.falta.toLowerCase()}` : d.status === 'atraso' ? `Atraso · ${d.atrasoMin} min` : STATUS[d.status];
-    // pendencia se resolve na propria linha
-    const acao = d.status === 'incompleto' ? `<button class="link dia__acao" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button>`
-      : d.status === 'ajuste' ? '<span class="muted xs">Aguardando gestor</span>' : '';
+    const acao = d.status === 'ajuste' ? '<span class="muted xs">Aguardando gestor</span>' : '';
     const nota = d.nota ? `<span class="dia__nota">${d.nota}</span>` : '';
     const expande = d.batidas.length > 0;
 
+    // detalhe: comprovantes a esquerda; acao do dia a direita, na mesma altura e sob a seta de abrir
+    const acaoDet = d.status === 'incompleto' ? `<button class="btn btn--soft btn--auto" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button>`
+      : d.ajuste ? `<span class="dia__det-nota">Ajuste pedido: ${d.falta.toLowerCase()} às ${d.ajuste.hora} · aguardando o gestor</span>` : '';
     const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}" hidden>
+      <div class="dia__det-cards">
       ${d.batidas.map((v, k) => `<div class="det">
         <div class="det__foto" aria-hidden="true"></div>
         <div class="det__info">
@@ -126,8 +128,8 @@ function renderDias(dias) {
         </div>
         <button class="link" data-comp="${d.data.toISOString()}|${k}">Ver comprovante</button>
       </div>`).join('')}
-      ${d.status === 'incompleto' ? `<div class="det det--alerta"><span>Falta a batida de ${d.falta.toLowerCase()}.</span><button class="btn btn--soft btn--auto" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button></div>` : ''}
-      ${d.ajuste ? `<div class="det det--alerta"><span>Ajuste pedido: ${d.falta.toLowerCase()} às ${d.ajuste.hora} · “${d.ajuste.motivo}” · aguardando aprovação do gestor.</span></div>` : ''}
+      </div>
+      ${acaoDet ? `<div class="dia__det-acao">${acaoDet}</div>` : ''}
     </div>`;
 
     return `<div class="dia dia--${d.status}">

@@ -433,7 +433,6 @@ a { text-decoration: none; color: inherit; }
 .st--ajuste { background: var(--primary); }
 .dia__status { flex-wrap: wrap; gap: 2px 12px; }
 .dia__st { display: flex; align-items: center; gap: 8px; }
-.dia__acao { padding: 0; }
 .dia__b.pedido { color: var(--primary); font-style: italic; }
 /* Pedido de ajuste */
 .modal--ajuste { width: min(440px, calc(100% - 32px)); }
@@ -459,7 +458,11 @@ a { text-decoration: none; color: inherit; }
 .dia__toggle[aria-expanded="true"] img { transform: rotate(-90deg); }
 
 .dia__det[hidden] { display: none; }
-.dia__det { padding: 4px 20px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; background: #fbfcff; }
+.dia__det { padding: 4px 28px 16px 24px; display: flex; align-items: center; gap: 24px; background: #fbfcff; }
+.dia__det-cards { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+/* acao do dia: alinhada a direita, sob a seta de abrir a linha */
+.dia__det-acao { flex-shrink: 0; margin-left: auto; display: flex; align-items: center; }
+.dia__det-nota { font-size: var(--fs-sm); color: var(--primary-dark); }
 .det { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--lilac-25); border-radius: 10px; background: #fff; }
 .det__foto { width: 40px; height: 40px; border-radius: 50%; background: var(--lilac-25); flex-shrink: 0; }
 .det__info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: var(--fs-sm); color: var(--ink); }
