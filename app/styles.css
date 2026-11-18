@@ -564,10 +564,15 @@ a { text-decoration: none; color: inherit; }
 .saldo__tit { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
 .lista__topo--fino { padding-block: 16px; }
 
+/* select de filtro: seta propria (Tabler chevron-down) colada ao texto e centralizada na altura */
 .filtro select {
-  font: inherit; font-size: var(--fs-sm); height: 40px; padding: 0 12px; border-radius: 10px;
-  border: 1px solid var(--lilac-25); background: #fff; color: var(--ink);
+  font: inherit; font-size: var(--fs-sm); line-height: 1; height: 40px; padding: 0 34px 0 12px; border-radius: 10px;
+  border: 1px solid var(--lilac-25); color: var(--ink); cursor: pointer; field-sizing: content; /* largura acompanha a opcao escolhida */
+  -webkit-appearance: none; appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c5c75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 16px;
 }
+.filtro select:hover { border-color: rgba(82, 95, 159, 0.4); }
+.filtro select:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
 .extrato__cab, .extrato__linha {
   display: grid; align-items: center; gap: 64px; padding: 0 24px;
   grid-template-columns: minmax(90px, 1fr) minmax(220px, 2.4fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr);
