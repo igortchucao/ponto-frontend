@@ -25,11 +25,11 @@
   const hojeISO = (() => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); })();
   const total = t => t.seg + (est.extra[t.id] || 0) + (est.ativa === t.id ? Math.floor((Date.now() - est.inicio) / 1000) : 0);
   const relogio = s => Math.floor(s / 3600) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
-  // Prazo: vermelho a partir de 1 dia do fim (inclui hoje e atrasadas); amarelo ate 3 dias antes; sem cor fora disso
+  // Prazo: vermelho a partir do dia da entrega (inclui atrasadas); amarelo ate 2 dias antes; sem cor fora disso
   const prazo = iso => {
     const dias = Math.round((new Date(iso + "T12:00") - new Date(hojeISO + "T12:00")) / 864e5);
     const txt = dias < 0 ? `Atrasada há ${-dias} ${-dias === 1 ? "dia" : "dias"}` : dias === 0 ? "Vence hoje" : `Vence em ${dias} ${dias === 1 ? "dia" : "dias"}`;
-    return [dias <= 1 ? "tag-st--urgente" : dias <= 3 ? "tag-st--atencao" : "", txt];
+    return [dias <= 0 ? "tag-st--urgente" : dias <= 2 ? "tag-st--atencao" : "", txt];
   };
 
   // mais urgente primeiro; a ordem nao muda ao dar play para a linha nao "fugir" do clique
