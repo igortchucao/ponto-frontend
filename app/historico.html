@@ -111,11 +111,12 @@
       <!-- rodape: legenda dos status a esquerda, paginas a direita -->
       <div class="lista__rodape">
   <div class="legenda">
-          <span><i class="st st--ok"></i>Completo</span>
-          <span><i class="st st--andamento"></i>Em andamento</span>
-          <span><i class="st st--atraso"></i>Atraso ou saída antecipada</span>
-          <span><i class="st st--incompleto"></i>Falta batida</span>
-          <span><i class="st st--ajuste"></i>Ajuste pendente</span>
+          <span><i class="st st--concluido"></i>Concluído</span>
+          <span><i class="st st--emcurso"></i>Em curso</span>
+          <span><i class="st st--naoiniciado"></i>Não iniciado</span>
+          <span><i class="st st--incompleto"></i>Incompleto</span>
+          <span><i class="st st--pendente"></i>Ajuste pendente</span>
+          <span><i class="st st--solicitado"></i>Ajuste solicitado</span>
           <span><i class="st st--feriado"></i>Feriado</span>
           <span><i class="st st--folga"></i>Folga</span>
         </div>
@@ -169,13 +170,13 @@
   </div>
   <form class="aj" id="aj-form">
     <div class="aj__linha">
-      <div class="aj__campo"><span class="aj__rotulo">Batida que faltou</span><strong id="aj-batida"></strong></div>
-      <label class="aj__campo" for="aj-hora"><span class="aj__rotulo">Horário</span><input type="time" id="aj-hora" required></label>
+      <label class="aj__campo" for="aj-batida"><span class="aj__rotulo">Batida</span><select id="aj-batida"></select></label>
+      <label class="aj__campo" for="aj-hora"><span class="aj__rotulo">Horário correto</span><input type="time" id="aj-hora" required></label>
     </div>
     <label class="aj__campo" for="aj-motivo"><span class="aj__rotulo">Motivo</span>
       <textarea id="aj-motivo" rows="3" maxlength="200" required placeholder="Ex.: esqueci de registrar a saída"></textarea>
     </label>
-    <p class="muted xs">O pedido vai para o seu gestor. Até a aprovação, o dia fica como Ajuste pendente.</p>
+    <p class="muted xs">O pedido vai para o seu gestor. Até a aprovação, o dia fica como Ajuste solicitado.</p>
     <button class="btn btn--primary btn--block" type="submit">Enviar pedido</button>
   </form>
 </dialog>

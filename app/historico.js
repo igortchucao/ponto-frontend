@@ -2,7 +2,10 @@
 const JORNADA_MIN = 8 * 60;
 const BATIDAS = ['Entrada', 'Saída almoço', 'Volta almoço', 'Saída'];
 const FERIADOS = { '1-1': 'Confraternização universal', '4-21': 'Tiradentes', '5-1': 'Dia do trabalho', '9-7': 'Independência', '10-12': 'Nossa Senhora Aparecida', '11-2': 'Finados', '11-15': 'Proclamação da república', '11-20': 'Consciência negra', '12-25': 'Natal' };
-const STATUS = { ok: 'Completo', andamento: 'Em andamento', aguardando: 'Aguardando entrada', atraso: 'Atraso', antecipada: 'Saída antecipada', incompleto: 'Falta batida', ajuste: 'Ajuste pendente', feriado: 'Feriado', folga: 'Folga' };
+// Status do dia: hoje = nao iniciado / em curso; dia passado = concluido (fechou 8h), incompleto (falta batida),
+// ajuste pendente (4 batidas mas nao fechou 8h) ou ajuste solicitado (pedido enviado ao gestor)
+const STATUS = { naoiniciado: 'Não iniciado', emcurso: 'Em curso', concluido: 'Concluído', incompleto: 'Incompleto', pendente: 'Ajuste pendente', solicitado: 'Ajuste solicitado', feriado: 'Feriado', folga: 'Folga' };
+const PEDE_AJUSTE = ['incompleto', 'pendente'];
 // CLT art. 58 §1º: variacao de ate 10 min no dia nao conta como extra nem como desconto
 const TOLERANCIA = 10;
 const ENTRADA_PREV = 8 * 60, SAIDA_PREV = 17 * 60;
@@ -53,14 +56,12 @@ function gerarDia(d) {
     dia.naTolerancia = dif !== 0 && dia.saldo === 0;
   } else if (b.length >= 2) dia.total = b[1] - b[0];
 
-  if (ehHoje && b.length < 4) dia.status = b.length ? 'andamento' : 'aguardando';
-  else if (b.length < 4) {
-    dia.status = 'incompleto'; dia.falta = BATIDAS[b.length];
-    if (AJUSTES[iso]) { dia.status = 'ajuste'; dia.ajuste = AJUSTES[iso]; }
-  }
-  else if (b[0] > ENTRADA_PREV + TOLERANCIA) { dia.status = 'atraso'; dia.atrasoMin = b[0] - ENTRADA_PREV; }
-  else if (b[3] < SAIDA_PREV - TOLERANCIA && dia.saldo < 0) dia.status = 'antecipada';
-  else dia.status = 'ok';
+  if (b.length && b[0] > ENTRADA_PREV + TOLERANCIA) dia.atrasoMin = b[0] - ENTRADA_PREV;
+  if (ehHoje && b.length < 4) dia.status = b.length ? 'emcurso' : 'naoiniciado';
+  else if (b.length < 4) { dia.status = 'incompleto'; dia.falta = b.length; }
+  else if (dia.saldo < 0) dia.status = 'pendente'; // nao fechou 8h (atraso, saida antecipada...)
+  else dia.status = 'concluido';
+  if (PEDE_AJUSTE.includes(dia.status) && AJUSTES[iso]) { dia.ajuste = AJUSTES[iso]; dia.status = 'solicitado'; }
   return dia;
 }
 const isoDia = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -83,7 +84,7 @@ const pag = document.getElementById('dias-pag');
 function renderDias(dias) {
   const soPend = document.getElementById('so-pendencias').checked;
   const alvo = document.getElementById('dias');
-  const filtrados = soPend ? dias.filter(d => ['incompleto', 'atraso', 'antecipada', 'ajuste'].includes(d.status)) : dias;
+  const filtrados = soPend ? dias.filter(d => ['incompleto', 'pendente', 'solicitado'].includes(d.status)) : dias;
   const total = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA));
   pagina = Math.min(pagina, total);
   pag.hidden = total < 2;
@@ -100,30 +101,29 @@ function renderDias(dias) {
     const semDados = d.status === 'feriado' || d.status === 'folga';
     const cel = BATIDAS.map((nome, k) => {
       const v = d.batidas[k];
-      // batida pedida no ajuste aparece no lugar da que falta, marcada como pendente
-      if (v == null && d.ajuste && k === d.batidas.length) return `<span class="dia__b pedido" data-rotulo="${nome}" title="Ajuste aguardando aprovação do gestor">${d.ajuste.hora}</span>`;
-      const cls = v == null ? (['andamento', 'aguardando'].includes(d.status) ? 'pendente' : (semDados ? '' : 'falta')) : (k === 0 && d.status === 'atraso' ? 'atraso' : '');
+      // horario pedido no ajuste aparece na batida corrigida, em italico, ate o gestor aprovar
+      if (d.ajuste && d.ajuste.k === k) return `<span class="dia__b pedido" data-rotulo="${nome}" title="Ajuste aguardando aprovação do gestor${v != null ? ` (registrado ${hm(v)})` : ''}">${d.ajuste.hora}</span>`;
+      const cls = v == null ? (['emcurso', 'naoiniciado'].includes(d.status) ? 'pendente' : (semDados ? '' : 'falta')) : (k === 0 && d.atrasoMin ? 'atraso' : '');
       return `<span class="dia__b ${cls}" data-rotulo="${nome}">${v != null ? hm(v) : (semDados ? '' : '--:--')}</span>`;
     }).join('');
     const total = d.total != null ? dur(d.total) : (semDados ? '' : '—');
     const saldo = d.saldo == null ? (semDados ? '' : '—')
       : d.saldo === 0 ? `<span class="muted"${d.naTolerancia ? ' title="Dentro da tolerância de 10 min (CLT art. 58)"' : ''}>0h 00min</span>`
       : `<span class="${d.saldo > 0 ? 'positive' : 'negative'}">${saldoTxt(d.saldo)}</span>`;
-    const rotulo = d.status === 'incompleto' ? `Falta ${d.falta.toLowerCase()}` : d.status === 'atraso' ? `Atraso · ${d.atrasoMin} min` : STATUS[d.status];
-    const acao = d.status === 'ajuste' ? '<span class="muted xs">Aguardando gestor</span>' : '';
+    const rotulo = STATUS[d.status];
     const nota = d.nota ? `<span class="dia__nota">${d.nota}</span>` : '';
     const expande = d.batidas.length > 0;
 
     // detalhe: comprovantes a esquerda; acao do dia a direita, na mesma altura e sob a seta de abrir
-    const acaoDet = d.status === 'incompleto' ? `<button class="btn btn--soft btn--auto" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button>`
-      : d.ajuste ? `<span class="dia__det-nota">Ajuste pedido: ${d.falta.toLowerCase()} às ${d.ajuste.hora} · aguardando o gestor</span>` : '';
+    const acaoDet = PEDE_AJUSTE.includes(d.status) ? `<button class="btn btn--soft btn--auto" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button>`
+      : d.ajuste ? `<span class="dia__det-nota">Ajuste solicitado: ${BATIDAS[d.ajuste.k].toLowerCase()} às ${d.ajuste.hora} · aguardando o gestor</span>` : '';
     const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}" hidden>
       <div class="dia__det-cards">
       ${d.batidas.map((v, k) => `<div class="det">
         <div class="det__foto" aria-hidden="true"></div>
         <div class="det__info">
           <strong>${BATIDAS[k]} · ${hm(v)}</strong>
-          <span class="muted xs">Reconhecimento facial · App web${k === 0 && d.status === 'atraso' ? ' · <span class="warn">fora da tolerância de 10 min</span>' : ''}</span>
+          <span class="muted xs">Reconhecimento facial · App web${k === 0 && d.atrasoMin ? ` · <span class="warn">${d.atrasoMin} min de atraso</span>` : ''}</span>
           ${d.obs[k] ? `<span class="det__obs">“${d.obs[k]}”</span>` : ''}
         </div>
         <button class="link" data-comp="${d.data.toISOString()}|${k}">Ver comprovante</button>
@@ -138,7 +138,7 @@ function renderDias(dias) {
         ${cel}
         <span class="dia__total" data-rotulo="Total">${total}</span>
         <span class="dia__saldo" data-rotulo="Diferença">${saldo}</span>
-        <span class="dia__status"><span class="dia__st"><i class="st st--${d.status}"></i>${rotulo}</span>${acao}</span>
+        <span class="dia__status"><span class="dia__st"><i class="st st--${d.status}"></i>${rotulo}</span></span>
         ${expande ? `<button class="dia__toggle" aria-expanded="false" aria-controls="det-${i}" aria-label="Ver detalhes do dia ${data}"><img src="assets/seta.svg" alt=""></button>` : '<span></span>'}
       </div>
       ${detalhes}
@@ -216,14 +216,20 @@ modal.addEventListener('click', e => {
 if (location.hash === '#pendencias') document.getElementById('so-pendencias').checked = true;
 render();
 
-// Solicitar ajuste: o colaborador informa o horario da batida que faltou e o motivo; o pedido vai para o gestor
+// Solicitar ajuste: o colaborador escolhe a batida, informa o horario correto e o motivo; o pedido vai para o gestor
 const modalAj = document.getElementById('modal-ajuste');
 let ajusteDia = null;
 function abrirAjuste(iso) {
   const d = gerarDia(new Date(iso + 'T00:00'));
   ajusteDia = iso;
-  document.getElementById('aj-sub').textContent = d.data.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
-  document.getElementById('aj-batida').textContent = d.falta;
+  const data = d.data.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  // contexto do porque o dia precisa de ajuste
+  const porque = d.status === 'incompleto' ? `falta a batida de ${BATIDAS[d.falta].toLowerCase()}` : `total de ${dur(d.total)}, faltam ${dur(-d.saldo)} para 8h`;
+  document.getElementById('aj-sub').textContent = `${data} · ${porque}`;
+  // batida sugerida: a que falta; sem falta, a entrada se houve atraso, senao a saida
+  const sugerida = d.status === 'incompleto' ? d.falta : d.atrasoMin ? 0 : 3;
+  document.getElementById('aj-batida').innerHTML = BATIDAS.map((n, k) =>
+    `<option value="${k}"${k === sugerida ? ' selected' : ''}>${n}${d.batidas[k] != null ? ` (registrada ${hm(d.batidas[k])})` : ' (não registrada)'}</option>`).join('');
   document.getElementById('aj-hora').value = '';
   document.getElementById('aj-motivo').value = '';
   modalAj.showModal();
@@ -231,7 +237,7 @@ function abrirAjuste(iso) {
 }
 document.getElementById('aj-form').addEventListener('submit', e => {
   e.preventDefault();
-  AJUSTES[ajusteDia] = { hora: document.getElementById('aj-hora').value, motivo: document.getElementById('aj-motivo').value.trim() };
+  AJUSTES[ajusteDia] = { k: +document.getElementById('aj-batida').value, hora: document.getElementById('aj-hora').value, motivo: document.getElementById('aj-motivo').value.trim() };
   salvarAjustes();
   modalAj.close();
   render();

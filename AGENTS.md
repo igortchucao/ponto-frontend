@@ -44,7 +44,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - Horas trabalhadas do dia = união do tempo com ponto aberto e do tempo com tarefa ativa (sem contar duas vezes).
 - Banco de horas só recebe o que passar de 8h no dia.
 - Tolerância CLT (art. 58 §1º): diferença de até 10 min no dia vale 0. Atraso = entrada após 08:10.
-- Minha jornada: a linha de hoje usa as batidas reais do Meu ponto. Dia com batida faltando tem "Solicitar ajuste" dentro do detalhe do dia; o pedido deixa o dia como "Ajuste pendente" até o gestor aprovar.
+- Registros diários: hoje usa as batidas reais do Meu ponto (Não iniciado / Em curso). Dia passado: Concluído (fechou 8h), Incompleto (falta batida), Ajuste pendente (4 batidas, não fechou 8h), Ajuste solicitado (pedido enviado ao gestor). "Solicitar ajuste" fica no detalhe do dia.
 
 ## Exploração CLT/PJ (não vai para o produto final)
 - Toggle no topo de todas as telas. PJ (ME/MEI) não tem ponto nem banco: some o card Meu ponto, as horas vêm só das tarefas e o play inicia direto.
