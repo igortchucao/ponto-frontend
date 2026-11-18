@@ -105,7 +105,9 @@ function renderDias(dias) {
       </div>
       ${detalhes}
     </div>`;
-  }).join('');
+  }).join('')
+    // linhas vazias completam a pagina: a tabela nao muda de altura entre paginas
+    + '<div class="dia dia--vazia" aria-hidden="true"><div class="dia__linha"></div></div>'.repeat(POR_PAGINA - visiveis.length);
 }
 
 function render() {

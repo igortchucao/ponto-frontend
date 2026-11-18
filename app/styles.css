@@ -409,6 +409,7 @@ a { text-decoration: none; color: inherit; }
 }
 .dia { border-bottom: 1px solid var(--lilac-25); }
 .dia:last-child { border-bottom: 0; }
+.dia--vazia { border-bottom-color: transparent; }
 .dia__linha { min-height: 48px; padding-block: 6px; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .dia--folga .dia__linha, .dia--feriado .dia__linha { background: #f8f9fc; color: var(--ink-60); }
 .dia--incompleto .dia__linha { background: #fff6f5; }
