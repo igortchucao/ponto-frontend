@@ -49,10 +49,17 @@
               <p class="card__sub">Sincronizadas do Azure DevOps · há 5 min</p>
             </div>
           </div>
-          <p class="tarefas__ativa muted" id="tarefa-ativa" role="status" aria-live="polite"></p>
+          <div class="lista__acoes">
+            <p class="tarefas__ativa muted" id="tarefa-ativa" role="status" aria-live="polite"></p>
+            <label class="search lista__busca">
+              <img src="assets/busca.svg" alt="">
+              <input type="search" id="busca-tarefas" placeholder="Buscar tarefa" aria-label="Buscar tarefa por nome ou número">
+            </label>
+          </div>
         </div>
         <div class="tarefas__cab" aria-hidden="true"><span>Tarefa</span><span>Atribuída em</span><span>Entrega prevista</span><span>Ação</span><span>Horas na tarefa</span></div>
         <ul class="tarefas__lista" id="tarefas"></ul>
+        <p class="vazio muted" id="tarefas-vazio" hidden>Nenhuma tarefa encontrada.</p>
       </section>
   </main>
 </div>
