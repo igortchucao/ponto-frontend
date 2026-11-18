@@ -389,9 +389,10 @@ a { text-decoration: none; color: inherit; }
 
 /* colunas: dia | 4 batidas | total | saldo | status | expandir */
 .lista__cab, .dia__linha {
-  /* Tabelas: tudo alinhado a esquerda; colunas de dado com largura fixa e uma coluna flexivel absorve a sobra */
-  display: grid; align-items: center; gap: 24px; padding: 0 20px;
-  grid-template-columns: 150px repeat(4, 112px) 104px 104px minmax(140px, 1fr) 36px;
+  /* Tabelas: tudo a esquerda; a largura se divide entre as colunas (sem uma coluna engolir a sobra)
+     e o espaco entre colunas e calibrado pela quantidade: 9 colunas 40px, 5 colunas 64px */
+  display: grid; align-items: center; gap: 40px; padding: 0 24px;
+  grid-template-columns: minmax(130px, 1.3fr) repeat(4, minmax(80px, 1fr)) repeat(2, minmax(90px, 1fr)) minmax(130px, 1.3fr) 36px;
 }
 .lista__cab span, .extrato__cab span, .tarefas__cab span { white-space: nowrap; }
 .lista__cab {
@@ -526,8 +527,8 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid var(--lilac-25); background: #fff; color: var(--ink);
 }
 .extrato__cab, .extrato__linha {
-  display: grid; align-items: center; gap: 24px; padding: 0 20px;
-  grid-template-columns: 104px minmax(240px, 1fr) 140px 120px 120px;
+  display: grid; align-items: center; gap: 64px; padding: 0 24px;
+  grid-template-columns: minmax(90px, 1fr) minmax(220px, 2.4fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr);
 }
 .extrato__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
@@ -581,8 +582,8 @@ a { text-decoration: none; color: inherit; }
 .tarefas__ativa strong { color: var(--ink); }
 .tarefas__ativa.is-aviso { color: #c26a00; font-weight: 600; }
 .tarefas__cab, .tarefa {
-  display: grid; align-items: center; gap: 24px; padding: 0 20px;
-  grid-template-columns: minmax(240px, 1fr) 120px 140px 64px 120px;
+  display: grid; align-items: center; gap: 64px; padding: 0 24px;
+  grid-template-columns: minmax(220px, 2.4fr) minmax(100px, 1fr) minmax(120px, 1fr) minmax(48px, .6fr) minmax(100px, 1fr);
 }
 .tarefas__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
@@ -654,6 +655,9 @@ body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important
 
 /* Responsivo */
 @media (max-width: 1440px) {
+  /* telas menores: espaco entre colunas reduz para a tabela caber sem rolagem */
+  .lista__cab, .dia__linha { gap: 20px; }
+  .extrato__cab, .extrato__linha, .tarefas__cab, .tarefa { gap: 40px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lateral { grid-column: 1 / -1; grid-row: auto; }
 }
