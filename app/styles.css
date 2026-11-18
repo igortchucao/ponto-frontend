@@ -147,7 +147,7 @@ a { text-decoration: none; color: inherit; }
 /* Meu ponto */
 .ponto { grid-column: 2; display: flex; flex-direction: column; gap: 20px; }
 /* cabecalho preso no padding do card; linha do tempo + botoes centralizados no espaco restante */
-.ponto .timeline { margin-top: auto; margin-bottom: 4px; } /* sobra do card fica acima: linha do tempo junto dos botoes (24px) */
+.ponto .timeline { margin-top: auto; margin-bottom: 16px; } /* sobra do card fica acima; 36px ate os botoes */
 
 /* Batidas do dia: linha do tempo horizontal */
 /* 1a batida alinhada a esquerda e a ultima a direita: a linha ocupa a mesma largura dos botoes */
