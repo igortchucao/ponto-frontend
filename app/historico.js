@@ -59,9 +59,6 @@ function renderResumo(dias) {
     ['Horas trabalhadas', dur(trab), ''],
     ['Horas previstas', dur(prev), ''],
     ['Saldo do período', saldoTxt(saldo), saldo >= 0 ? 'positive' : 'negative'],
-    // banco e acumulado de todos os meses: o mes selecionado nao altera
-    window.BANCO ? ['Banco de horas', saldoTxt(window.BANCO.saldo), window.BANCO.saldo >= 0 ? 'positive' : 'negative',
-      `${dur(window.BANCO.proximoVenc[1])} vencem em ${new Date(window.BANCO.proximoVenc[0] + 'T12:00').toLocaleDateString('pt-BR')}`, '#banco'] : null,
     ['Atrasos', String(atrasos), atrasos ? 'warn' : ''],
     ['Pendências', String(pend), pend ? 'negative' : ''],
   ];

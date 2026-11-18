@@ -46,40 +46,6 @@
       </div>
     </header>
 
-    <section data-clt class="resumo" id="resumo" aria-label="Resumo do período"></section>
-
-    <!-- Jornada contratada: contexto para ler atrasos, previstas e saldo -->
-    <section data-clt class="card faixa" aria-label="Sua jornada contratada e regras">
-      <div class="faixa__item faixa__item--destaque">
-        <span class="badge-icon"><img src="assets/relogio.svg" alt=""></span>
-        <div><span class="muted xs">Jornada contratada</span><strong>Seg a sex · 08:00 – 17:00</strong></div>
-      </div>
-      <div class="faixa__item"><span class="muted xs">Intervalo</span><strong>1h · 12:00 – 13:00</strong></div>
-      <div class="faixa__item"><span class="muted xs">Carga semanal</span><strong>40h</strong></div>
-      <div class="faixa__item"><span class="muted xs">Tolerância de atraso</span><strong>10 min</strong></div>
-      <div class="faixa__item"><span class="muted xs">Hora extra</span><strong>Vai para o banco</strong></div>
-      <div class="faixa__item"><span class="muted xs">Adicional noturno</span><strong>22:00 – 05:00</strong></div>
-    </section>
-
-    <section class="card lista" data-clt>
-      <div class="lista__topo">
-        <div class="card__titulos"><h2 class="card__title">Registros por dia</h2><span class="card__sub">Clique em um dia para ver as batidas e os comprovantes</span></div>
-        <label class="filtro"><input type="checkbox" id="so-pendencias"> Mostrar só pendências</label>
-      </div>
-      <div class="lista__cab" aria-hidden="true">
-        <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Saldo</span><span>Status</span><span></span>
-      </div>
-      <div id="dias"></div>
-      <div class="legenda">
-        <span><i class="st st--ok"></i>OK</span>
-        <span><i class="st st--andamento"></i>Em andamento</span>
-        <span><i class="st st--atraso"></i>Atraso</span>
-        <span><i class="st st--incompleto"></i>Incompleto</span>
-        <span><i class="st st--feriado"></i>Feriado</span>
-        <span><i class="st st--folga"></i>Folga</span>
-      </div>
-    </section>
-
     <!-- Banco de horas: saldo geral e extrato (antes na tela Escala e banco de horas) -->
     <section class="card banco" id="banco" data-clt>
       <div class="banco__topo">
@@ -124,6 +90,42 @@
         <div id="extrato"></div>
       </div>
     </section>
+
+    <!-- Jornada contratada: contexto para ler atrasos, previstas e saldo -->
+    <section data-clt class="card faixa" aria-label="Sua jornada contratada e regras">
+      <div class="faixa__item faixa__item--destaque">
+        <span class="badge-icon"><img src="assets/relogio.svg" alt=""></span>
+        <div><span class="muted xs">Jornada contratada</span><strong>Seg a sex · 08:00 – 17:00</strong></div>
+      </div>
+      <div class="faixa__item"><span class="muted xs">Intervalo</span><strong>1h · 12:00 – 13:00</strong></div>
+      <div class="faixa__item"><span class="muted xs">Carga semanal</span><strong>40h</strong></div>
+      <div class="faixa__item"><span class="muted xs">Tolerância de atraso</span><strong>10 min</strong></div>
+      <div class="faixa__item"><span class="muted xs">Hora extra</span><strong>Vai para o banco</strong></div>
+      <div class="faixa__item"><span class="muted xs">Adicional noturno</span><strong>22:00 – 05:00</strong></div>
+    </section>
+
+    <section data-clt class="resumo" id="resumo" aria-label="Resumo do período"></section>
+
+    
+    <section class="card lista" data-clt>
+      <div class="lista__topo">
+        <div class="card__titulos"><h2 class="card__title">Registros por dia</h2><span class="card__sub">Clique em um dia para ver as batidas e os comprovantes</span></div>
+        <label class="filtro"><input type="checkbox" id="so-pendencias"> Mostrar só pendências</label>
+      </div>
+      <div class="lista__cab" aria-hidden="true">
+        <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Saldo</span><span>Status</span><span></span>
+      </div>
+      <div id="dias"></div>
+      <div class="legenda">
+        <span><i class="st st--ok"></i>OK</span>
+        <span><i class="st st--andamento"></i>Em andamento</span>
+        <span><i class="st st--atraso"></i>Atraso</span>
+        <span><i class="st st--incompleto"></i>Incompleto</span>
+        <span><i class="st st--feriado"></i>Feriado</span>
+        <span><i class="st st--folga"></i>Folga</span>
+      </div>
+    </section>
+
     <!-- PJ: a pagina depende de ponto, que o contrato PJ nao tem -->
     <section class="card pj-vazio" data-pj>
       <span class="badge-icon"><img src="assets/tarefas.svg" alt=""></span>
