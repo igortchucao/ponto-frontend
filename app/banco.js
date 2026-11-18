@@ -34,8 +34,8 @@
     `<li><span class="muted">Vence em ${dataBR(d)}</span><span>${dur(m).slice(1)}</span></li>`).join('');
 
   // Extrato (mais recente primeiro)
-  // 8 lancamentos por pagina; o filtro volta para a primeira pagina
-  const POR_PAGINA = 8;
+  // 5 lancamentos por pagina; o filtro volta para a primeira pagina
+  const POR_PAGINA = 5;
   let pagina = 1;
   const pag = document.getElementById("extrato-pag");
   function renderExtrato() {
@@ -53,7 +53,8 @@
         <span data-rotulo="Saldo" class="extrato__saldo">${dur(l.saldo)}</span>
       </div>`).join("") : '<p class="vazio muted">Nenhum lançamento deste tipo.</p>';
     pag.hidden = total < 2;
-    pag.querySelector(".pag__info").textContent = `${ini + 1}–${ini + vis.length} de ${itens.length} lançamentos · página ${pagina} de ${total}`;
+    pag.querySelector(".pag__info").textContent = `${pagina} de ${total}`;
+    pag.querySelector(".pag__info").setAttribute("aria-label", `Página ${pagina} de ${total}`);
     pag.querySelector("[data-pag=ant]").disabled = pagina === 1;
     pag.querySelector("[data-pag=prox]").disabled = pagina === total;
   }
