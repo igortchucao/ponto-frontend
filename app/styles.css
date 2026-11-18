@@ -374,7 +374,8 @@ a { text-decoration: none; color: inherit; }
 .pag__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .pag--embutida { border-top: 0; padding: 0; margin-left: auto; }
 .lista__rodape { display: flex; align-items: center; gap: 16px; padding: 4px 16px 4px 20px; min-height: 41px; border-top: 1px solid var(--lilac-25); }
-.lista__rodape .legenda { border-top: 0; padding: 8px 0; }
+.lista__acoes { display: flex; align-items: center; gap: 12px; }
+.lista__busca { width: 280px; }
 .pag__info { font-size: var(--fs-sm); line-height: 32px; color: var(--ink-60); font-variant-numeric: tabular-nums; }
 .mes__nome { min-width: 150px; text-align: center; font-size: var(--fs-sm); color: var(--ink); }
 .btn--auto { width: auto; height: 40px; font-size: var(--fs-sm); }

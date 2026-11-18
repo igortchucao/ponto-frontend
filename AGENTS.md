@@ -18,7 +18,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 ## Rodar e ver
 - Código em `app/` – HTML, CSS e JS puro, sem build nem dependências.
 - Servidor local com recarga automática: `node app/servidor.js` → http://localhost:8125
-- Telas: `index.html` (Início), `tarefas.html` (Minhas tarefas), `historico.html` (Minha jornada: registros por dia, jornada contratada e banco de horas). `escala.html` só redireciona para `historico.html#banco`.
+- Telas: `index.html` (Início), `tarefas.html` (Minhas tarefas), `historico.html` (Minha jornada: registros diários com busca e filtro de status, e banco de horas). `escala.html` só redireciona para `historico.html#banco`.
 
 ## Arquivos
 - `styles.css` – todos os estilos e tokens (`:root`).

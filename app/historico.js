@@ -82,19 +82,28 @@ const POR_PAGINA = 10;
 let pagina = 1;
 const pag = document.getElementById('dias-pag');
 
+// Busca: sem acento e sem maiusculas; casa com data (13/11, 13/11/2026), dia da semana e nome do feriado
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function textoBusca(d) {
+  const dt = d.data;
+  return norm([dt.toLocaleDateString('pt-BR'), dt.toLocaleDateString('pt-BR', { weekday: 'long' }), d.nota || ''].join(' '));
+}
+
 function renderDias(dias) {
-  const soPend = document.getElementById('so-pendencias').checked;
+  const st = document.getElementById('filtro-status').value;
+  const termo = norm(document.getElementById('busca-dias').value.trim());
   const alvo = document.getElementById('dias');
-  const filtrados = soPend ? dias.filter(d => ['incompleto', 'pendente', 'solicitado'].includes(d.status)) : dias;
+  const filtrados = dias.filter(d =>
+    (!st || (st === 'pendencias' ? ['incompleto', 'pendente', 'solicitado'].includes(d.status) : d.status === st))
+    && (!termo || textoBusca(d).includes(termo)));
   const total = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA));
   pagina = Math.min(pagina, total);
-  pag.hidden = total < 2;
   pag.querySelector('.pag__info').textContent = `${pagina} de ${total}`;
   pag.querySelector('.pag__info').setAttribute('aria-label', `Página ${pagina} de ${total}`);
   pag.querySelector('[data-pag=ant]').disabled = pagina === 1;
   pag.querySelector('[data-pag=prox]').disabled = pagina === total;
   const visiveis = filtrados.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
-  if (!visiveis.length) { alvo.innerHTML = '<p class="vazio muted">Nenhuma pendência neste período.</p>'; return; }
+  if (!visiveis.length) { alvo.innerHTML = '<p class="vazio muted">Nenhum dia encontrado com esses filtros.</p>'; return; }
 
   alvo.innerHTML = visiveis.map((d, i) => {
     const data = d.data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
@@ -160,7 +169,8 @@ function render() {
 // Navegacao de meses
 document.getElementById('mes-ant').addEventListener('click', () => { if (--mes < 0) { mes = 11; ano--; } pagina = 1; render(); });
 document.getElementById('mes-prox').addEventListener('click', () => { if (++mes > 11) { mes = 0; ano++; } pagina = 1; render(); });
-document.getElementById('so-pendencias').addEventListener('change', () => { pagina = 1; render(); });
+document.getElementById('filtro-status').addEventListener('change', () => { pagina = 1; render(); });
+document.getElementById('busca-dias').addEventListener('input', () => { pagina = 1; render(); });
 pag.addEventListener('click', e => {
   const b = e.target.closest('[data-pag]');
   if (!b || b.disabled) return;
@@ -223,7 +233,7 @@ modal.addEventListener('click', e => {
 });
 
 // atalho "Resolver pendencias" da home ja abre filtrado
-if (location.hash === '#pendencias') document.getElementById('so-pendencias').checked = true;
+if (location.hash === '#pendencias') document.getElementById('filtro-status').value = 'pendencias';
 render();
 
 // Solicitar ajuste: o colaborador escolhe a batida, informa o horario correto e o motivo; o pedido vai para o gestor

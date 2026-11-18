@@ -102,22 +102,31 @@
     <section class="card lista" data-clt>
       <div class="lista__topo">
         <div class="card__titulos"><h2 class="card__title">Registros diários</h2><span class="card__sub">Clique em um dia para ver as batidas e os comprovantes</span></div>
-        <label class="filtro"><input type="checkbox" id="so-pendencias"> Mostrar só pendências</label>
+        <div class="lista__acoes">
+          <label class="search lista__busca">
+            <img src="assets/busca.svg" alt="">
+            <input type="search" id="busca-dias" placeholder="Buscar por data (ex.: 13/11)" aria-label="Buscar por data">
+          </label>
+          <label class="filtro">
+            <select id="filtro-status" aria-label="Filtrar por status">
+              <option value="">Todos os status</option>
+              <option value="pendencias">Só pendências</option>
+              <option value="concluido">Concluído</option>
+              <option value="emcurso">Em curso</option>
+              <option value="naoiniciado">Não iniciado</option>
+              <option value="incompleto">Incompleto</option>
+              <option value="pendente">Ajuste pendente</option>
+              <option value="solicitado">Ajuste solicitado</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div class="lista__cab" aria-hidden="true">
         <span>Dia</span><span>Entrada</span><span>Saída almoço</span><span>Volta almoço</span><span>Saída</span><span>Total</span><span>Diferença</span><span>Status</span><span></span>
       </div>
       <div id="dias"></div>
-      <!-- rodape: legenda dos status a esquerda, paginas a direita -->
+      <!-- rodape: paginas a direita -->
       <div class="lista__rodape">
-  <div class="legenda">
-          <span class="tag-st tag-st--concluido">Concluído</span>
-          <span class="tag-st tag-st--emcurso">Em curso</span>
-          <span class="tag-st tag-st--naoiniciado">Não iniciado</span>
-          <span class="tag-st tag-st--incompleto">Incompleto</span>
-          <span class="tag-st tag-st--pendente">Ajuste pendente</span>
-          <span class="tag-st tag-st--solicitado">Ajuste solicitado</span>
-        </div>
         <nav class="pag pag--embutida" id="dias-pag" aria-label="Páginas dos registros diários">
           <span class="pag__info" aria-live="polite"></span>
           <div class="pag__btns">
