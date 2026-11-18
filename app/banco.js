@@ -48,7 +48,6 @@
     document.getElementById("extrato").innerHTML = vis.length ? vis.map(l => `
       <div class="extrato__linha">
         <span data-rotulo="Data">${dataBR(l.data)}</span>
-        <span class="extrato__desc">${l.desc}</span>
         <span><span class="tag-st tag-st--${l.tipo === 'compensacao' ? 'debito' : l.tipo}">${TIPOS[l.tipo]}</span></span>
         <span data-rotulo="Horas" class="${l.min >= 0 ? 'positive' : 'negative'}">${l.tipo === 'saldo' ? dur(l.min).slice(1) : dur(l.min)}</span>
         <span data-rotulo="Saldo" class="extrato__saldo">${dur(l.saldo)}</span>

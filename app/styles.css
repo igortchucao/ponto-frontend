@@ -590,7 +590,7 @@ a { text-decoration: none; color: inherit; }
 .filtro select:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
 .extrato__cab, .extrato__linha {
   display: grid; align-items: center; gap: 64px; padding: 0 24px;
-  grid-template-columns: minmax(90px, 1fr) minmax(220px, 2.4fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr);
+  grid-template-columns: minmax(90px, 1fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr);
 }
 .extrato__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
@@ -599,7 +599,6 @@ a { text-decoration: none; color: inherit; }
 .extrato__linha { min-height: 44px; padding-block: 6px; border-bottom: 1px solid var(--lilac-25); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .extrato__linha:last-child { border-bottom: 0; }
 .extrato__linha--vazia { border-bottom-color: transparent; }
-.extrato__desc { color: var(--ink); }
 .extrato__saldo { font-weight: 600; color: var(--ink); }
 
 @media (max-width: 1100px) {
@@ -610,12 +609,12 @@ a { text-decoration: none; color: inherit; }
   .faixa__item--destaque { border-right: 0; padding-right: 0; width: 100%; }
   .extrato__cab { display: none; }
   .extrato__linha { grid-template-columns: 1fr auto; row-gap: 4px; padding-block: 12px; }
-  .extrato__desc { order: 1; }
-  .extrato__linha > span:nth-child(4) { order: 2; font-weight: 700; }
+  /* celular: tipo e horas na 1a linha; data e saldo na 2a */
+  .extrato__linha > span:nth-child(2) { order: 1; }
+  .extrato__linha > span:nth-child(3) { order: 2; font-weight: 700; text-align: right; }
   .extrato__linha > span:nth-child(1) { order: 3; color: var(--ink-60); font-size: var(--fs-xs); }
-  .extrato__linha > span:nth-child(3) { order: 4; text-align: right; }
-  .extrato__linha > span:nth-child(5) { order: 5; grid-column: 1 / -1; text-align: left; font-size: var(--fs-xs); }
-  .extrato__linha > span:nth-child(5)::before { content: "Saldo: "; font-weight: 400; color: var(--ink-60); }
+  .extrato__linha > span:nth-child(4) { order: 4; text-align: right; font-size: var(--fs-xs); }
+  .extrato__linha > span:nth-child(4)::before { content: "Saldo: "; font-weight: 400; color: var(--ink-60); }
 }
 @media (max-width: 640px) {
   .saldo { grid-template-columns: 1fr; }
