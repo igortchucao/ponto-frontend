@@ -1,6 +1,16 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12.998" height="13.0024" viewBox="0 0 12.998 13.0024" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group">
-<path id="Vector" d="M11.8669 6.37492C11.905 5.23467 11.5992 4.10934 10.9891 3.14525C10.3791 2.18116 9.49312 1.42291 8.44638 0.969104C7.39964 0.515296 6.24058 0.386923 5.1199 0.600677C3.99922 0.814432 2.96878 1.36042 2.16257 2.16766C1.35636 2.97489 0.811669 4.00602 0.599333 5.12697C0.386998 6.24792 0.516838 7.40682 0.971971 8.45298C1.4271 9.49915 2.18647 10.3842 3.15134 10.993C4.1162 11.6018 5.24192 11.9062 6.38211 11.8667" stroke-linecap="round" stroke-linejoin="round" stroke="#474180"/>
-<path id="Vector_2" d="M6.18134 3.0273V6.18566L7.44468 7.449M8.70802 10.6074C8.70802 11.1099 8.90767 11.5919 9.26306 11.9473C9.61844 12.3027 10.1004 12.5024 10.603 12.5024C11.1056 12.5024 11.5876 12.3027 11.943 11.9473C12.2984 11.5919 12.498 11.1099 12.498 10.6074C12.498 10.1048 12.2984 9.62276 11.943 9.26738C11.5876 8.91199 11.1056 8.71234 10.603 8.71234C10.1004 8.71234 9.61844 8.91199 9.26306 9.26738C8.90767 9.62276 8.70802 10.1048 8.70802 10.6074Z" stroke-linecap="round" stroke-linejoin="round" stroke="#474180"/>
-</g>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-history"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 8l0 4l2 2" />
+  <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
 </svg>

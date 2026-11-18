@@ -1,5 +1,15 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Frame 1984081849">
-<path id="Vector" d="M10 4L13.2929 7.29289C13.6834 7.68342 13.6834 8.31658 13.2929 8.70711L10 12" stroke-linecap="round" stroke="#0D0747"/>
-</g>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 6l6 6l-6 6" />
 </svg>

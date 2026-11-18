@@ -43,7 +43,7 @@
     <section class="card tarefas tarefas--pagina" aria-labelledby="tarefas-titulo">
         <div class="tarefas__topo">
           <div class="card__head">
-            <span class="badge-icon"><img src="assets/tarefas.svg" alt=""></span>
+            <span class="badge-icon"><span class="ico" style="--ico:url(assets/tarefas.svg)" aria-hidden="true"></span></span>
             <div class="card__titulos">
               <h2 class="card__title" id="tarefas-titulo">Tarefas atribuídas</h2>
               <p class="card__sub">Sincronizadas do Azure DevOps · há 5 min</p>
@@ -52,7 +52,7 @@
           <div class="lista__acoes">
             <p class="tarefas__ativa muted" id="tarefa-ativa" role="status" aria-live="polite"></p>
             <label class="search lista__busca">
-              <img src="assets/busca.svg" alt="">
+              <span class="ico" style="--ico:url(assets/busca.svg)" aria-hidden="true"></span>
               <input type="search" id="busca-tarefas" placeholder="Buscar por nome ou código" aria-label="Buscar tarefa por nome ou código">
             </label>
             <label class="filtro">
@@ -76,8 +76,8 @@
         <nav class="pag" id="tarefas-pag" aria-label="Páginas das tarefas">
           <span class="pag__info" aria-live="polite"></span>
           <div class="pag__btns">
-            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><span class="ico" style="--ico:url(assets/chevron-left.svg)" aria-hidden="true"></span></button>
+            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>
           </div>
         </nav>
       </section>
@@ -108,7 +108,7 @@
     <strong class="relogio__hora" id="relogio-hora">--:--:--</strong>
     <span class="muted" id="relogio-data"></span>
   </div>
-  <button class="btn btn--primary btn--block" id="confirmar-registro">Registrar ponto <img src="assets/btn-registrar.svg" alt=""></button>
+  <button class="btn btn--primary btn--block" id="confirmar-registro">Registrar ponto <span class="ico" style="--ico:url(assets/btn-registrar.svg)" aria-hidden="true"></span></button>
   <div class="obs">
     <label for="obs-texto" class="obs__label">Observação <span class="muted">(opcional)</span></label>
     <textarea id="obs-texto" rows="2" maxlength="200" placeholder="Ex.: saí mais cedo para consulta médica"></textarea>

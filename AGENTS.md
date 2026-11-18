@@ -35,7 +35,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - Tipografia: 12 / 14 (corpo, menu, botões) / 16 (título de card) / 18 (modal) / 22 (título de página) / 24 (número de indicador).
 - Títulos: página 22/700 · modal 18/700 · card 16/700 + subtítulo 14 · seção interna 14/700.
 - Padding de todo card: 20px (modais 24px). Controles com 40px de altura no desktop e 44px no celular.
-- Ícones: Tabler (`@tabler/icons`), usar o SVG exato da biblioteca.
+- Ícones: Tabler (`@tabler/icons`) **em contorno**, SVG exato da biblioteca em `assets/`. Usar o componente `.ico` (`<span class="ico" style="--ico:url(assets/x.svg)">`), que herda a cor do texto. Tamanhos: 20 menu e topo (`.ico--20`) · 18 ícone de card (`.badge-icon`) · 16 em botões, links, campos e paginação (padrão). Exceção: o aceno da saudação é ilustração colorida.
 - Responsivo: 1440, 1100 e 640px.
 
 ## Regras de negócio (já implementadas)

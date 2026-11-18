@@ -38,9 +38,9 @@
         <button type="button" class="modo__op" data-modo="pj" aria-pressed="false">PJ</button>
       </div>
         <div data-clt class="mes" role="group" aria-label="Período">
-          <button class="mes__btn" id="mes-ant" aria-label="Mês anterior">&#8249;</button>
+          <button class="mes__btn" id="mes-ant" aria-label="Mês anterior"><span class="ico" style="--ico:url(assets/chevron-left.svg)" aria-hidden="true"></span></button>
           <strong class="mes__nome" id="mes-nome"></strong>
-          <button class="mes__btn" id="mes-prox" aria-label="Próximo mês">&#8250;</button>
+          <button class="mes__btn" id="mes-prox" aria-label="Próximo mês"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>
         </div>
         <button class="btn btn--soft btn--auto" id="exportar" data-clt>Exportar espelho (PDF)</button>
       </div>
@@ -49,7 +49,7 @@
     <!-- Banco de horas: saldo geral e extrato (antes na tela Escala e banco de horas) -->
     <section class="card banco" id="banco" data-clt>
       <div class="banco__topo">
-        <div class="card__head"><span class="badge-icon"><img src="assets/banco-horas.svg" alt=""></span><div class="card__titulos"><h2 class="card__title">Banco de horas</h2><span class="card__sub">Acumulado de todos os meses · não muda com o mês selecionado</span></div></div>
+        <div class="card__head"><span class="badge-icon"><span class="ico" style="--ico:url(assets/banco-horas.svg)" aria-hidden="true"></span></span><div class="card__titulos"><h2 class="card__title">Banco de horas</h2><span class="card__sub">Acumulado de todos os meses · não muda com o mês selecionado</span></div></div>
         <div class="abas" role="tablist" aria-label="Banco de horas">
           <button class="aba is-ativa" role="tab" id="aba-saldo" aria-selected="true" aria-controls="painel-saldo">Saldo</button>
           <button class="aba" role="tab" id="aba-extrato" aria-selected="false" aria-controls="painel-extrato" tabindex="-1">Extrato</button>
@@ -91,8 +91,8 @@
         <nav class="pag" id="extrato-pag" aria-label="Páginas do extrato">
           <span class="pag__info" aria-live="polite"></span>
           <div class="pag__btns">
-            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><span class="ico" style="--ico:url(assets/chevron-left.svg)" aria-hidden="true"></span></button>
+            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>
           </div>
         </nav>
       </div>
@@ -104,7 +104,7 @@
         <div class="card__titulos"><h2 class="card__title">Registros diários</h2><span class="card__sub">Clique em um dia para ver as batidas e os comprovantes</span></div>
         <div class="lista__acoes">
           <label class="search lista__busca">
-            <img src="assets/busca.svg" alt="">
+            <span class="ico" style="--ico:url(assets/busca.svg)" aria-hidden="true"></span>
             <input type="search" id="busca-dias" placeholder="Buscar por data (ex.: 13/11)" aria-label="Buscar por data">
           </label>
           <label class="filtro">
@@ -130,8 +130,8 @@
         <nav class="pag pag--embutida" id="dias-pag" aria-label="Páginas dos registros diários">
           <span class="pag__info" aria-live="polite"></span>
           <div class="pag__btns">
-            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="pag__btn" type="button" data-pag="ant" aria-label="Página anterior"><span class="ico" style="--ico:url(assets/chevron-left.svg)" aria-hidden="true"></span></button>
+            <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>
           </div>
         </nav>
       </div>
@@ -139,7 +139,7 @@
 
     <!-- PJ: a pagina depende de ponto, que o contrato PJ nao tem -->
     <section class="card pj-vazio" data-pj>
-      <span class="badge-icon"><img src="assets/tarefas.svg" alt=""></span>
+      <span class="badge-icon"><span class="ico" style="--ico:url(assets/tarefas.svg)" aria-hidden="true"></span></span>
       <h2 class="card__title">Sem registro de ponto no contrato PJ</h2>
       <p class="muted">Como PJ (ME ou MEI), você não registra ponto. Suas horas vêm do tempo dedicado às tarefas, que você acompanha em Minhas tarefas.</p>
       <a class="btn btn--primary btn--auto" href="tarefas.html">Ver minhas tarefas</a>

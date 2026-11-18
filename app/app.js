@@ -18,7 +18,7 @@ document.getElementById('ponto-data').textContent =
 
   if (!PEND.length) {
     icone.classList.replace('badge-icon--pend', 'badge-icon--ok');
-    icone.textContent = '✓';
+    icone.innerHTML = '<span class="ico ico--18" style="--ico:url(assets/check.svg)" aria-hidden="true"></span>';
     sub.textContent = 'Nada a resolver';
     lista.outerHTML = '<p class="pend__vazio">Tudo certo! Nenhuma pendência no seu ponto.</p>';
     link.hidden = true;

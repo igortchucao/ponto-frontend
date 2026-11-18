@@ -26,8 +26,8 @@
   try { est = Object.assign(est, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch (e) {}
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(est)); } catch (e) {} };
 
-  const ICO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
-  const ICO_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="5" width="4.5" height="14" rx="1.2"/><rect fill="currentColor" x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>';
+  const ICO_PLAY = '<span class="ico" style="--ico:url(assets/player-play.svg)" aria-hidden="true"></span>';
+  const ICO_PAUSE = '<span class="ico" style="--ico:url(assets/player-pause.svg)" aria-hidden="true"></span>';
   const pad = n => String(n).padStart(2, "0");
   const dataBR = iso => new Date(iso + "T12:00").toLocaleDateString("pt-BR");
   const hojeISO = (() => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); })();

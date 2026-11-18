@@ -1,5 +1,16 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Frame 1984081869">
-<path id="Vector" d="M12 12L10.1113 10.108M10.1113 10.108L10.1112 10.1078M10.1113 10.108C10.7815 9.43694 11.1579 8.52735 11.1579 7.57895C11.1579 6.62975 10.7808 5.71943 10.1096 5.04825C9.43846 4.37707 8.52814 4 7.57895 4C6.62975 4 5.71943 4.37707 5.04825 5.04825C4.37707 5.71943 4 6.62975 4 7.57895C4 8.52814 4.37707 9.43846 5.04825 10.1096C5.71943 10.7808 6.62975 11.1579 7.57895 11.1579C8.52814 11.1579 9.43846 10.7808 10.1096 10.1096C10.1102 10.1091 10.1108 10.1085 10.1113 10.108Z" stroke-linecap="round" stroke="#BDBDBD"/>
-</g>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-search"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
 </svg>
