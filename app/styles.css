@@ -613,6 +613,7 @@ a { text-decoration: none; color: inherit; }
 /* Minhas tarefas (Azure DevOps): mesmo padrao de tabela do extrato do banco de horas */
 .tarefas { grid-column: 1 / span 3; padding: 0; overflow: hidden; }
 .tarefas__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; }
+.tarefa[hidden] { display: none; }
 .tarefas__ativa { display: flex; align-items: center; gap: 8px; text-align: right; }
 .tarefas__ativa strong { color: var(--ink); }
 .tarefas__ativa.is-aviso { color: #c26a00; font-weight: 600; }

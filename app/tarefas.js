@@ -40,6 +40,23 @@
     </li>`;
   }).join("");
 
+  // Busca por nome ou numero da tarefa (sem acento e sem maiusculas); so existe onde ha o campo
+  const busca = document.getElementById("busca-tarefas");
+  if (busca) {
+    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const vazio = document.getElementById("tarefas-vazio");
+    busca.addEventListener("input", () => {
+      const q = norm(busca.value.trim());
+      let n = 0;
+      lista.querySelectorAll(".tarefa").forEach(li => {
+        const t = TAREFAS.find(x => x.id === +li.dataset.id);
+        li.hidden = !!q && !norm(`${t.nome} #${t.id} ${t.tipo}`).includes(q);
+        if (!li.hidden) n++;
+      });
+      if (vazio) vazio.hidden = n > 0;
+    });
+  }
+
   const status = document.getElementById("tarefa-ativa") || document.createElement("p");
   function render() {
     lista.querySelectorAll(".tarefa").forEach(li => {
