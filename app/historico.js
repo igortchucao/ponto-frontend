@@ -4,7 +4,8 @@ const BATIDAS = ['Entrada', 'Saída almoço', 'Volta almoço', 'Saída'];
 const FERIADOS = { '1-1': 'Confraternização universal', '4-21': 'Tiradentes', '5-1': 'Dia do trabalho', '9-7': 'Independência', '10-12': 'Nossa Senhora Aparecida', '11-2': 'Finados', '11-15': 'Proclamação da república', '11-20': 'Consciência negra', '12-25': 'Natal' };
 // Status do dia: hoje = nao iniciado / em curso; dia passado = concluido (fechou 8h), incompleto (falta batida),
 // ajuste pendente (4 batidas mas nao fechou 8h) ou ajuste solicitado (pedido enviado ao gestor)
-const STATUS = { naoiniciado: 'Não iniciado', emcurso: 'Em curso', concluido: 'Concluído', incompleto: 'Incompleto', pendente: 'Ajuste pendente', solicitado: 'Ajuste solicitado', feriado: 'Feriado', folga: 'Folga' };
+const STATUS = { naoiniciado: 'Não iniciado', emcurso: 'Em curso', concluido: 'Concluído', incompleto: 'Incompleto', pendente: 'Ajuste pendente', solicitado: 'Ajuste solicitado' };
+// feriado e folga nao tem status: a linha fica sem marcacao (o nome do feriado aparece sob a data)
 const PEDE_AJUSTE = ['incompleto', 'pendente'];
 // CLT art. 58 §1º: variacao de ate 10 min no dia nao conta como extra nem como desconto
 const TOLERANCIA = 10;
@@ -138,7 +139,7 @@ function renderDias(dias) {
         ${cel}
         <span class="dia__total" data-rotulo="Total">${total}</span>
         <span class="dia__saldo" data-rotulo="Diferença">${saldo}</span>
-        <span class="dia__status"><span class="dia__st"><i class="st st--${d.status}"></i>${rotulo}</span></span>
+        <span class="dia__status">${semDados ? '' : `<span class="dia__st"><i class="st st--${d.status}"></i>${rotulo}</span>`}</span>
         ${expande ? `<button class="dia__toggle" aria-expanded="false" aria-controls="det-${i}" aria-label="Ver detalhes do dia ${data}"><img src="assets/seta.svg" alt=""></button>` : '<span></span>'}
       </div>
       ${detalhes}
