@@ -39,7 +39,7 @@
     return `<li class="tarefa" data-id="${t.id}">
       <span class="tarefa__nome"><strong title="${t.nome}">${t.nome}</strong><span class="muted">#${t.id} · ${t.tipo}</span></span>
       <span class="tarefa__atrib">${dataBR(t.atrib)}</span>
-      <span class="tarefa__prazo"><span class="tag-st ${cls}" title="${rot}" aria-label="${dataBR(t.prazo)}, ${rot.toLowerCase()}">${dataBR(t.prazo)}</span></span>
+      <span class="tarefa__prazo">${cls ? `<span class="tag-st ${cls}" title="${rot}" aria-label="${dataBR(t.prazo)}, ${rot.toLowerCase()}">${dataBR(t.prazo)}</span>` : dataBR(t.prazo)}</span>
       <span class="tarefa__acao"><button class="play" type="button"></button></span>
       <span class="tarefa__horas"></span>
     </li>`;
