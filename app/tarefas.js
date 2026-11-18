@@ -60,7 +60,7 @@
   const fSt = document.getElementById("filtro-tarefa-status");
   const fTipo = document.getElementById("filtro-tarefa-tipo");
   // Paginacao: 10 linhas por pagina; linhas vazias completam a pagina (a tabela nao muda de altura)
-  const POR_PAGINA = 10;
+  let POR_PAGINA = 10; // ajustado pela altura da tela (comum.js)
   let pagina = 1;
   const pag = document.getElementById("tarefas-pag");
   const vazio = document.getElementById("tarefas-vazio");
@@ -99,6 +99,7 @@
     aplicar();
   });
   aplicar();
+  if (window.ajustarLinhas) window.ajustarLinhas(lista, ".tarefa:not([hidden]), .tarefa-vazia", n => { POR_PAGINA = n; aplicar(); });
 
   const status = document.getElementById("tarefa-ativa") || document.createElement("p");
   function render() {

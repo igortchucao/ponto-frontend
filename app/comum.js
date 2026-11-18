@@ -38,3 +38,21 @@ window.addEventListener("load", () => {
     s.style.width = Math.ceil(texto + 46 + 2) + "px";
   });
 });
+
+// Linhas por pagina conforme a altura da tela: quantas linhas cabem com o card inteiro visivel
+// (titulo, filtros, cabecalho e rodape), entre 5 e 10. Recalcula ao redimensionar a janela.
+// lista = container das linhas; seletor = uma linha (mede a altura real, que muda no celular).
+window.ajustarLinhas = function (lista, seletor, aoMudar) {
+  let atual = 0, t;
+  const calc = () => {
+    const card = lista.closest(".card"), linha = lista.querySelector(seletor);
+    if (!card || !linha) return;
+    const h = linha.getBoundingClientRect().height;
+    if (!h) return; // tabela escondida (ex.: modo PJ)
+    const fixos = card.getBoundingClientRect().height - lista.getBoundingClientRect().height;
+    const n = Math.max(5, Math.min(10, Math.floor((innerHeight - fixos - 32) / h))); // 32: respiro em volta do card
+    if (n !== atual) { atual = n; aoMudar(n); }
+  };
+  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(calc, 150); });
+  calc();
+};

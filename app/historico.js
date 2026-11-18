@@ -78,7 +78,7 @@ function diasDoMes() {
 }
 
 // 10 dias por pagina; trocar de mes ou de filtro volta para a primeira
-const POR_PAGINA = 10;
+let POR_PAGINA = 10; // ajustado pela altura da tela (comum.js)
 let pagina = 1;
 const pag = document.getElementById('dias-pag');
 
@@ -235,6 +235,7 @@ modal.addEventListener('click', e => {
 // atalho "Resolver pendencias" da home ja abre filtrado
 if (location.hash === '#pendencias') document.getElementById('filtro-status').value = 'pendencias';
 render();
+window.ajustarLinhas(document.getElementById("dias"), ".dia", n => { POR_PAGINA = n; render(); });
 
 // Solicitar ajuste: o colaborador escolhe a batida, informa o horario correto e o motivo; o pedido vai para o gestor
 const modalAj = document.getElementById('modal-ajuste');
