@@ -121,7 +121,7 @@ function renderDias(dias) {
     const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}" hidden>
       <div class="dia__det-cards">
       ${d.batidas.map((v, k) => `<div class="det">
-        <div class="det__foto" aria-hidden="true"></div>
+        <div class="det__foto" aria-hidden="true">${fotoDe(d.data, k) ? `<img src="${fotoDe(d.data, k)}" alt="">` : ''}</div>
         <div class="det__info">
           <strong>${BATIDAS[k]} · ${hm(v)}</strong>
           <span class="muted xs">Reconhecimento facial · App web${k === 0 && d.atrasoMin ? ` · <span class="warn">${d.atrasoMin} min de atraso</span>` : ''}</span>
@@ -188,6 +188,13 @@ document.getElementById('dias').addEventListener('click', e => {
   if (comp) abrirComprovante(...comp.dataset.comp.split('|'));
 });
 
+// Foto da batida: hoje vem do Meu ponto; dias de exemplo usam a ultima foto registrada (PROTOTIPO)
+function fotoDe(data, k) {
+  if (data.getTime() === hoje.getTime()) return window.ponto ? window.ponto.fotos()[k] || null : null;
+  try { return localStorage.getItem('ponto.fotoExemplo'); } catch (e) { return null; }
+}
+const fotoBox = document.getElementById('comp-foto'), silhueta = fotoBox.innerHTML;
+
 function abrirComprovante(iso, k) {
   const d = new Date(iso), dia = gerarDia(d), min = dia.batidas[k];
   const nsr = String(d.getDate() * 4 + Number(k) + 1520).padStart(9, '0');
@@ -197,7 +204,9 @@ function abrirComprovante(iso, k) {
     ['Data e hora', `${d.toLocaleDateString('pt-BR')} às ${hm(min)}:${pad(Math.floor(rnd(min) * 60))}`],
     ['Tipo', BATIDAS[k]], ['NSR', nsr], ['Código de autenticação', (nsr + 'A9F3C7').slice(-12).toUpperCase()],
   ];
-  // PROTOTIPO: sem foto real armazenada, mostra a silhueta; no produto vem a URL da foto da batida
+  // sem foto guardada (ainda nao houve registro com camera) mostra a silhueta
+  const src = fotoDe(d, k);
+  fotoBox.innerHTML = src ? `<img src="${src}" alt="">` : silhueta;
   document.getElementById('comp-foto-legenda').textContent = `Foto do registro · ${d.toLocaleDateString('pt-BR')} ${hm(min)}`;
   document.getElementById('comp-dados').innerHTML = campos.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
   modal.showModal();

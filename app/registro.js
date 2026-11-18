@@ -9,7 +9,7 @@
   const hm = ts => { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   const hojeISO = (() => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); })();
 
-  let est = { data: hojeISO, ts: [null, null, null, null], pend: [], obs: [] };
+  let est = { data: hojeISO, ts: [null, null, null, null], pend: [], obs: [], fotos: [] };
   try {
     const s = JSON.parse(localStorage.getItem(CHAVE));
     if (s && s.data === hojeISO) est = Object.assign(est, s); // dia novo comeca zerado
@@ -37,7 +37,8 @@
     proxima,
     rotulo: i => BATIDAS[i],
     ts: () => est.ts.slice(),
-    zerar() { est = { data: hojeISO, ts: [null, null, null, null], pend: [], obs: [] }; salvar(); renderTimeline(); },
+    fotos: () => (est.fotos || []).slice(), // miniatura 3:4 de cada batida
+    zerar() { est = { data: hojeISO, ts: [null, null, null, null], pend: [], obs: [], fotos: [] }; salvar(); renderTimeline(); },
   };
   renderTimeline();
 
@@ -132,6 +133,16 @@
     foto.hidden = false; video.hidden = true;
   }
 
+  // miniatura 3:4 do quadro capturado, leve para guardar no aparelho
+  // PROTOTIPO: no produto a foto vai para o servidor e o comprovante usa a URL dela
+  function miniatura() {
+    const W = 240, H = 320, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const r = Math.min(foto.width / W, foto.height / H), cw = W * r, ch = H * r;
+    try { c.getContext('2d').drawImage(foto, (foto.width - cw) / 2, (foto.height - ch) / 2, cw, ch, 0, 0, W, H); return c.toDataURL('image/jpeg', 0.7); }
+    catch (e) { return null; }
+  }
+
   // PROTOTIPO: a validacao facial e simulada; no produto real a foto vai para o servico de reconhecimento
   async function validarRosto() { await espera(1200); return true; }
 
@@ -161,6 +172,10 @@
     est.ts[p] = Date.now(); // hora exata da batida: base do calculo de horas do dia
     est.pend[p] = !navigator.onLine;
     est.obs[p] = obs.value.trim();
+    est.fotos = est.fotos || [];
+    est.fotos[p] = miniatura();
+    // PROTOTIPO: a ultima foto tambem ilustra os dias de exemplo da Minha jornada
+    try { if (est.fotos[p]) localStorage.setItem('ponto.fotoExemplo', est.fotos[p]); } catch (e) {}
     salvar(); renderTimeline();
     // avisa o resto da tela (ex.: tabela de tarefas) qual batida foi feita
     document.dispatchEvent(new CustomEvent('ponto:registrado', { detail: { batida: BATIDAS[p] } }));
