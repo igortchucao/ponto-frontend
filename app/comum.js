@@ -25,3 +25,16 @@ const modoPJ = () => document.body.classList.contains("modo-pj");
   });
   modo.after(b);
 })();
+
+// Filtros (select): largura fixa = maior opcao + padding, para a lista aberta ter a mesma largura do fechado
+// sem quebrar texto. Roda no load porque algumas opcoes sao criadas pelos scripts da tela (ex.: tipos de tarefa).
+window.addEventListener("load", () => {
+  const ctx = document.createElement("canvas").getContext("2d");
+  document.querySelectorAll(".filtro select").forEach(s => {
+    const cs = getComputedStyle(s);
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const texto = Math.max(...[...s.options].map(o => ctx.measureText(o.text).width));
+    // padding do select (12 + 34) + padding da opcao na lista (2 x 8 + 2 x 4 da lista) + bordas
+    s.style.width = Math.ceil(texto + 46 + 2) + "px";
+  });
+});
