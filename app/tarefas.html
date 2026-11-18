@@ -53,11 +53,24 @@
             <p class="tarefas__ativa muted" id="tarefa-ativa" role="status" aria-live="polite"></p>
             <label class="search lista__busca">
               <img src="assets/busca.svg" alt="">
-              <input type="search" id="busca-tarefas" placeholder="Buscar tarefa" aria-label="Buscar tarefa por nome ou número">
+              <input type="search" id="busca-tarefas" placeholder="Buscar por nome ou código" aria-label="Buscar tarefa por nome ou código">
+            </label>
+            <label class="filtro">
+              <select id="filtro-tarefa-status" aria-label="Filtrar por status do prazo">
+                <option value="">Todos os status</option>
+                <option value="urgente">Vence hoje ou atrasada</option>
+                <option value="atencao">Vence em até 2 dias</option>
+                <option value="noprazo">No prazo</option>
+              </select>
+            </label>
+            <label class="filtro">
+              <select id="filtro-tarefa-tipo" aria-label="Filtrar por tipo de tarefa">
+                <option value="">Todos os tipos</option>
+              </select>
             </label>
           </div>
         </div>
-        <div class="tarefas__cab" aria-hidden="true"><span>Tarefa</span><span>Atribuída em</span><span>Entrega prevista</span><span>Ação</span><span>Horas na tarefa</span></div>
+        <div class="tarefas__cab" aria-hidden="true"><span>Código</span><span>Tarefa</span><span>Atribuída em</span><span>Entrega prevista</span><span>Ação</span><span>Horas na tarefa</span></div>
         <ul class="tarefas__lista" id="tarefas"></ul>
         <p class="vazio muted" id="tarefas-vazio" hidden>Nenhuma tarefa encontrada.</p>
       </section>

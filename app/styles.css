@@ -620,8 +620,8 @@ a { text-decoration: none; color: inherit; }
 .tarefas__ativa strong { color: var(--ink); }
 .tarefas__ativa.is-aviso { color: #c26a00; font-weight: 600; }
 .tarefas__cab, .tarefa {
-  display: grid; align-items: center; gap: 64px; padding: 0 24px;
-  grid-template-columns: minmax(220px, 2.4fr) minmax(100px, 1fr) minmax(120px, 1fr) minmax(48px, .6fr) minmax(100px, 1fr);
+  display: grid; align-items: center; gap: 48px; padding: 0 24px;
+  grid-template-columns: minmax(64px, .6fr) minmax(220px, 2.4fr) minmax(100px, 1fr) minmax(120px, 1fr) minmax(48px, .6fr) minmax(100px, 1fr);
 }
 .tarefas__cab {
   height: 40px; background: var(--bg); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-60);
@@ -631,6 +631,7 @@ a { text-decoration: none; color: inherit; }
 .tarefa { min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--lilac-25); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; transition: background .15s; }
 .tarefa:last-child { border-bottom: 0; }
 .tarefa.is-ativa { background: var(--lilac-10); box-shadow: inset 3px 0 0 var(--primary); }
+.tarefa__cod { color: var(--ink-60); }
 .tarefa__nome { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tarefa__nome strong { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tarefa__nome .muted { font-size: var(--fs-xs); }
@@ -656,8 +657,9 @@ a { text-decoration: none; color: inherit; }
   .tarefas__topo { flex-direction: column; align-items: flex-start; }
   .tarefas__ativa { text-align: left; }
   .tarefas__cab { display: none; }
-  .tarefa { grid-template-columns: 1fr auto; grid-template-areas: "nome acao" "atrib horas" "prazo prazo"; row-gap: 4px; padding-block: 12px; }
+  .tarefa { grid-template-columns: 1fr auto; grid-template-areas: "nome acao" "cod cod" "atrib horas" "prazo prazo"; row-gap: 4px; padding-block: 12px; }
   .tarefa__nome { grid-area: nome; } .tarefa__acao { grid-area: acao; }
+  .tarefa__cod { grid-area: cod; font-size: var(--fs-xs); }
   .tarefa__atrib { grid-area: atrib; } .tarefa__horas { grid-area: horas; } .tarefa__prazo { grid-area: prazo; flex-direction: row; gap: 6px; }
   .tarefa__atrib, .tarefa__prazo { font-size: var(--fs-xs); }
   .tarefa__atrib::before { content: "Atribuída em "; color: var(--ink-60); }

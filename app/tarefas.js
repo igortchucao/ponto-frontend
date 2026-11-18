@@ -36,8 +36,10 @@
   TAREFAS.sort((a, b) => a.prazo.localeCompare(b.prazo));
   lista.innerHTML = TAREFAS.map(t => {
     const [cls, rot] = prazo(t.prazo);
+    t.st = cls === "tag-st--urgente" ? "urgente" : cls ? "atencao" : "noprazo"; // usado pelo filtro de status
     return `<li class="tarefa" data-id="${t.id}">
-      <span class="tarefa__nome"><strong title="${t.nome}">${t.nome}</strong><span class="muted">#${t.id} · ${t.tipo}</span></span>
+      <span class="tarefa__cod">#${t.id}</span>
+      <span class="tarefa__nome"><strong title="${t.nome}">${t.nome}</strong><span class="muted">${t.tipo}</span></span>
       <span class="tarefa__atrib">${dataBR(t.atrib)}</span>
       <span class="tarefa__prazo">${cls ? `<span class="tag-st ${cls}" title="${rot}" aria-label="${dataBR(t.prazo)}, ${rot.toLowerCase()}">${dataBR(t.prazo)}</span>` : dataBR(t.prazo)}</span>
       <span class="tarefa__acao"><button class="play" type="button"></button></span>
@@ -45,21 +47,28 @@
     </li>`;
   }).join("");
 
-  // Busca por nome ou numero da tarefa (sem acento e sem maiusculas); so existe onde ha o campo
+  // Busca (nome ou codigo, sem acento e sem maiusculas) + filtros de status do prazo e tipo; so onde ha os campos
   const busca = document.getElementById("busca-tarefas");
+  const fSt = document.getElementById("filtro-tarefa-status");
+  const fTipo = document.getElementById("filtro-tarefa-tipo");
   if (busca) {
     const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
     const vazio = document.getElementById("tarefas-vazio");
-    busca.addEventListener("input", () => {
-      const q = norm(busca.value.trim());
+    // tipos vem dos dados (Bug, Task, User Story...), em ordem alfabetica
+    if (fTipo) [...new Set(TAREFAS.map(t => t.tipo))].sort().forEach(tp => fTipo.add(new Option(tp, tp)));
+    const aplicar = () => {
+      const q = norm(busca.value.trim()).replace(/^#/, "");
+      const st = fSt ? fSt.value : "", tp = fTipo ? fTipo.value : "";
       let n = 0;
       lista.querySelectorAll(".tarefa").forEach(li => {
         const t = TAREFAS.find(x => x.id === +li.dataset.id);
-        li.hidden = !!q && !norm(`${t.nome} #${t.id} ${t.tipo}`).includes(q);
+        li.hidden = (q && !norm(`${t.nome} ${t.id}`).includes(q)) || (st && t.st !== st) || (tp && t.tipo !== tp);
         if (!li.hidden) n++;
       });
       if (vazio) vazio.hidden = n > 0;
-    });
+    };
+    busca.addEventListener("input", aplicar);
+    [fSt, fTipo].forEach(f => f && f.addEventListener("change", aplicar));
   }
 
   const status = document.getElementById("tarefa-ativa") || document.createElement("p");
