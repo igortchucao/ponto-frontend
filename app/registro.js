@@ -166,7 +166,7 @@
     }
 
     camera.classList.add('is-ok');
-    msg.textContent = 'Rosto reconhecido ✓';
+    msg.innerHTML = 'Rosto reconhecido <span class="ico" style="--ico:url(assets/check.svg)" aria-hidden="true"></span>';
     confirmar.textContent = 'Ponto registrado';
     registrou = true;
     est.ts[p] = Date.now(); // hora exata da batida: base do calculo de horas do dia
