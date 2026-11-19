@@ -7,7 +7,7 @@ document.getElementById('ponto-data').textContent =
 (function () {
   const lista = document.getElementById('sp-lista');
   if (!lista) return;
-  const MAX = 3;
+  const MAX = 2; // cabe na altura dos cards principais; o resto fica em Ver todas
   const icone = document.getElementById('sp-icone'), sub = document.getElementById('sp-sub');
   const hojeEl = document.getElementById('sp-hoje'), mais = document.getElementById('sp-mais');
   const ico = (svg, cls = '') => `<span class="ico${cls}" style="--ico:url(assets/${svg}.svg)" aria-hidden="true"></span>`;

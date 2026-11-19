@@ -51,18 +51,6 @@
     </header>
 
     <div class="grid">
-      <section class="card welcome">
-        <div class="welcome__text">
-          <div class="welcome__head">
-            <img src="assets/aceno.svg" alt="" width="24" height="32">
-            <h2>Olá, Filipe!<br>Pronto para mais um dia?</h2>
-          </div>
-          <p class="muted" data-clt>Organize seu dia, registre seu ponto e acompanhe sua jornada. Você está no controle!</p>
-          <p class="muted" data-pj>Organize seu dia, acompanhe suas tarefas e as horas dedicadas a cada uma. Você está no controle!</p>
-        </div>
-        <div class="welcome__img"></div>
-      </section>
-
       <section class="card ponto" data-clt>
         <div class="card__head">
           <span class="badge-icon"><span class="ico" style="--ico:url(assets/relogio.svg)" aria-hidden="true"></span></span>
@@ -103,6 +91,16 @@
         </div>
       </section>
 
+
+      <section class="card status-ponto" aria-labelledby="sp-titulo" data-clt>
+        <div class="card__head card__head--line">
+          <span class="badge-icon" id="sp-icone"></span>
+          <div class="card__titulos"><h2 class="card__title" id="sp-titulo">Status do ponto</h2><span class="card__sub" id="sp-sub"></span></div>
+          <a class="link-acao sp-mais" id="sp-mais" href="historico.html#pendencias" hidden></a>
+        </div>
+        <p class="sp-hoje" id="sp-hoje"></p>
+        <ul class="sp-lista" id="sp-lista"></ul>
+      </section>
       <section class="card horas" aria-labelledby="horas-titulo">
         <div class="card__head">
           <span class="badge-icon"><span class="ico" style="--ico:url(assets/banco-horas.svg)" aria-hidden="true"></span></span>
@@ -154,15 +152,6 @@
       </section>
 
       <div class="lateral">
-      <section class="card status-ponto" aria-labelledby="sp-titulo" data-clt>
-        <div class="card__head card__head--line">
-          <span class="badge-icon" id="sp-icone"></span>
-          <div class="card__titulos"><h2 class="card__title" id="sp-titulo">Status do ponto</h2><span class="card__sub" id="sp-sub"></span></div>
-        </div>
-        <p class="sp-hoje" id="sp-hoje"></p>
-        <ul class="sp-lista" id="sp-lista"></ul>
-        <a class="link-acao" id="sp-mais" href="historico.html#pendencias" hidden></a>
-      </section>
       <section class="card calendar">
         <div class="card__head card__head--line">
           <span class="badge-icon"><span class="ico" style="--ico:url(assets/calendario.svg)" aria-hidden="true"></span></span>

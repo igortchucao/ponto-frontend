@@ -145,16 +145,9 @@ a { text-decoration: none; color: inherit; }
 .muted { color: var(--ink-60); font-size: var(--fs-sm); line-height: 1.5; }
 .xs { font-size: var(--fs-xs); }
 
-/* Boas-vindas */
-.welcome { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 16px; }
-.welcome__text { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
-.welcome__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.welcome__head img { width: 36px; height: auto; flex-shrink: 0; }
-.welcome__head h2 { text-wrap: balance; font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
-.welcome__img { width: 100%; min-height: 120px; border-radius: 12px; background: var(--primary); flex-shrink: 0; }
 
 /* Meu ponto */
-.ponto { grid-column: 2; display: flex; flex-direction: column; gap: 20px; }
+.ponto { grid-column: 1; display: flex; flex-direction: column; gap: 20px; }
 /* cabecalho preso no padding do card; linha do tempo + botoes centralizados no espaco restante */
 .ponto .timeline { margin-top: auto; margin-bottom: 16px; } /* sobra do card fica acima; 36px ate os botoes */
 
@@ -215,21 +208,23 @@ a { text-decoration: none; color: inherit; }
 /* Coluna lateral: calendario + cards compactos */
 .lateral { grid-column: 4; grid-row: 1 / span 2; align-self: start; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 /* Status do ponto: confirmacao de envio de hoje + ate 3 pendencias dos dias anteriores */
-.status-ponto { display: flex; flex-direction: column; gap: 12px; }
-.sp-hoje { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 8px; background: var(--bg); font-size: var(--fs-sm); line-height: 1.4; }
-.sp-hoje > .ico { margin-top: 2px; flex-shrink: 0; color: var(--ink-60); }
-.sp-hoje > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* 1a linha da home: Meu ponto, Status do ponto e Minhas horas com a mesma altura (300px) */
+.ponto, .status-ponto, .horas { min-height: 300px; }
+.status-ponto { grid-column: 2; display: flex; flex-direction: column; gap: 12px; }
+.status-ponto .card__head .sp-mais { margin: 0 -10px 0 auto; }
+.sp-hoje { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 8px; background: var(--bg); font-size: var(--fs-sm); line-height: 1.4; }
+.sp-hoje > .ico { flex-shrink: 0; color: var(--ink-60); }
+.sp-hoje > span { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; } /* uma linha: cabe na altura do card */
 .sp-hoje strong { color: var(--ink); font-weight: 600; }
 .sp-hoje--ok > .ico { color: var(--green); }
 .sp-hoje--aviso { background: #fff6e6; }
 .sp-hoje--aviso > .ico { color: #c26a00; }
 .sp-lista { list-style: none; padding: 0; display: flex; flex-direction: column; }
-.sp-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: var(--fs-sm); line-height: 1.4; }
+.sp-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: var(--fs-sm); line-height: 1.4; }
 .sp-item + .sp-item { border-top: 1px solid var(--lilac-25); }
 .sp-item__txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sp-item__txt strong { color: var(--ink); font-weight: 600; }
 .sp-item .tag-st { flex-shrink: 0; }
-.status-ponto .link-acao { margin-top: -4px; }
 .calendar { display: flex; flex-direction: column; gap: 16px; }
 
 /* feriado e ferias: continuacao do calendario, separados por linha */
@@ -728,7 +723,7 @@ a { text-decoration: none; color: inherit; }
 .main:has(.card--preenche) { padding-bottom: 0; } /* card termina junto com o menu lateral, sem rolagem */
 .modo__op:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important; }
-.modo-pj .horas { grid-column: 2 / span 2; }
+.modo-pj .horas { grid-column: 1 / span 3; }
 .metricas--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .metricas--3 .metrica { padding-inline: 20px; }
 .metricas--3 .metrica:first-child { padding-left: 0; }
@@ -756,7 +751,7 @@ body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important
   .nav__item { justify-content: center; padding: 0; }
   .nav__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .welcome, .ponto, .horas { grid-column: 1 / -1; }
+  .ponto, .status-ponto, .horas { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .btn, .btn--auto, .icon-btn, .perfil, .search, .nav__item, .aba, .mes { height: 44px; } .icon-btn { width: 44px; } /* toque: 44px */
@@ -771,7 +766,6 @@ body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important
   .topbar { flex-wrap: wrap; }
   .topbar .search { order: 3; width: 100%; }
   .grid { grid-template-columns: 1fr; }
-  .welcome__img { display: none; }
   .ponto__actions { grid-template-columns: 1fr; }
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .step:nth-child(2)::before { display: none; }
