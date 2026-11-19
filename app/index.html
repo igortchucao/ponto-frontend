@@ -153,7 +153,17 @@
         </div>
       </section>
 
-      <section class="card calendar lateral">
+      <div class="lateral">
+      <section class="card status-ponto" aria-labelledby="sp-titulo" data-clt>
+        <div class="card__head card__head--line">
+          <span class="badge-icon" id="sp-icone"></span>
+          <div class="card__titulos"><h2 class="card__title" id="sp-titulo">Status do ponto</h2><span class="card__sub" id="sp-sub"></span></div>
+        </div>
+        <p class="sp-hoje" id="sp-hoje"></p>
+        <ul class="sp-lista" id="sp-lista"></ul>
+        <a class="link-acao" id="sp-mais" href="historico.html#pendencias" hidden></a>
+      </section>
+      <section class="card calendar">
         <div class="card__head card__head--line">
           <span class="badge-icon"><span class="ico" style="--ico:url(assets/calendario.svg)" aria-hidden="true"></span></span>
           <div class="card__titulos"><h2 class="card__title">Calendário</h2><span class="card__sub" id="cal-ano"></span></div>
@@ -181,6 +191,7 @@
           </li>
         </ul>
       </section>
+      </div>
       <section class="card tarefas" aria-labelledby="tarefas-titulo">
         <div class="tarefas__topo">
           <div class="card__head">
@@ -261,6 +272,7 @@
 </dialog>
 <script src="comum.js"></script>
 <script src="registro.js"></script>
+<script src="dias.js"></script>
 <script src="tarefas.js"></script>
 <script src="app.js"></script>
 </body>

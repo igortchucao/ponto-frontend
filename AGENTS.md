@@ -26,6 +26,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - `registro.js` – batidas do dia (salvas no localStorage por dia) e modal de registro com câmera.
 - `tarefas.js` – tabela de tarefas com play/pause, cronômetro, busca, filtros e paginação (10 por página).
 - `app.js` – só do Início: calendário, card Minhas horas, pendências.
+- `dias.js` – gerador dos dias de ponto (status, batidas, ajustes pedidos), fonte única da Minha jornada e do card Status do ponto da home.
 - `historico.js` – resumo e registros por dia de Minha jornada; `banco.js` – saldo, vencimentos e extrato do banco de horas na mesma tela.
 - Dados são de exemplo (PROTOTIPO nos comentários); no produto virão da API.
 

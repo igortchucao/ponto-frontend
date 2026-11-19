@@ -1,40 +1,68 @@
 document.getElementById('ponto-data').textContent =
   new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-// Pendencias: mostra no maximo 2 (mais graves e recentes), o resto vira contador.
-// PROTOTIPO: lista de exemplo; no produto vem da API
+// Status do ponto (lateral): responde "meu ponto esta em ordem?". Nunca some, so muda de estado.
+// Hoje: ultima batida enviada / aguardando envio / nenhuma batida. Dias anteriores (30 dias): ate 3 pendencias.
+// Os dias vem de dias.js, a mesma fonte da Minha jornada.
 (function () {
-  const PEND = [
-    { tipo: 'erro', titulo: 'Batida de saída faltando', data: '2026-11-06', det: '' },
-    { tipo: 'aviso', titulo: 'Atraso a justificar', data: '2026-11-10', det: 'entrada 08:24' },
-    { tipo: 'erro', titulo: 'Batida de entrada faltando', data: '2026-11-03', det: '' },
-    { tipo: 'aviso', titulo: 'Saída antecipada a justificar', data: '2026-10-28', det: 'saída 16:10' },
-  ];
-  const MAX = 2, GRAV = { erro: 0, aviso: 1 };
-  const lista = document.getElementById('pend-lista'), mais = document.getElementById('pend-mais');
-  if (!lista) return; // box de pendencias fora da home por enquanto
-  const link = document.getElementById('pend-link');
-  const icone = document.getElementById('pend-icone'), sub = document.getElementById('pend-sub');
+  const lista = document.getElementById('sp-lista');
+  if (!lista) return;
+  const MAX = 3;
+  const icone = document.getElementById('sp-icone'), sub = document.getElementById('sp-sub');
+  const hojeEl = document.getElementById('sp-hoje'), mais = document.getElementById('sp-mais');
+  const ico = (svg, cls = '') => `<span class="ico${cls}" style="--ico:url(assets/${svg}.svg)" aria-hidden="true"></span>`;
+  const duracao = min => `${Math.floor(min / 60) ? Math.floor(min / 60) + 'h ' : ''}${String(min % 60).padStart(2, '0')}min`;
+  const dataCurta = d => { const s = d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 
-  if (!PEND.length) {
-    icone.classList.replace('badge-icon--pend', 'badge-icon--ok');
-    icone.innerHTML = '<span class="ico ico--18" style="--ico:url(assets/check.svg)" aria-hidden="true"></span>';
-    sub.textContent = 'Nada a resolver';
-    lista.outerHTML = '<p class="pend__vazio">Tudo certo! Nenhuma pendência no seu ponto.</p>';
-    link.hidden = true;
-    return;
+  function pendencias() {
+    const out = [];
+    for (let i = 1; i <= 30; i++) {
+      const d = new Date(hoje); d.setDate(d.getDate() - i);
+      const dia = gerarDia(d);
+      if (['incompleto', 'pendente', 'solicitado'].includes(dia.status)) out.push(dia);
+    }
+    // primeiro o que depende do colaborador; o que aguarda o gestor vai para o fim
+    return out.sort((a, b) => (a.status === 'solicitado') - (b.status === 'solicitado') || b.data - a.data);
   }
-  const ord = PEND.slice().sort((a, b) => GRAV[a.tipo] - GRAV[b.tipo] || b.data.localeCompare(a.data));
-  const fmt = iso => {
-    const d = new Date(iso + 'T12:00');
-    const s = d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', '').replace(',', ',');
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  };
-  lista.innerHTML = ord.slice(0, MAX).map(p => `<li><span class="pend__ponto pend__ponto--${p.tipo}"></span><span><strong>${p.titulo}</strong><span class="muted">${fmt(p.data)}${p.det ? ' · ' + p.det : ''}</span></span></li>`).join('');
-  const resto = ord.length - MAX;
-  if (resto > 0) { mais.hidden = false; mais.textContent = `+${resto} ${resto > 1 ? 'outras pendências' : 'outra pendência'}`; }
-  link.firstChild.textContent = `Resolver pendências (${ord.length}) `;
-  link.setAttribute('aria-label', `Resolver ${ord.length} pendências`);
+
+  function item(dia) {
+    const iso = isoDia(dia.data), quando = dataCurta(dia.data);
+    if (dia.status === 'solicitado') return `<li class="sp-item"><div class="sp-item__txt"><strong>Ajuste enviado</strong><span class="muted xs">${quando}</span></div><span class="tag-st tag-st--solicitado">Aguardando gestor</span></li>`;
+    const oque = dia.status === 'incompleto' ? `Falta a batida de ${BATIDAS[dia.falta].toLowerCase()}` : `Faltam ${duracao(-dia.saldo)} para 8h`;
+    return `<li class="sp-item sp-item--acao"><div class="sp-item__txt"><strong>${oque}</strong><span class="muted xs">${quando}</span></div><a class="btn btn--soft btn--sm" href="historico.html#ajuste=${iso}">Solicitar ajuste</a></li>`;
+  }
+
+  function render() {
+    // hoje: a confirmacao de que a batida chegou (ou vai chegar) e o que da confianca no ponto
+    const ts = window.ponto ? window.ponto.ts().filter(Boolean) : [];
+    const aguardando = window.ponto ? window.ponto.aguardando() : 0;
+    const prox = window.ponto ? window.ponto.proxima() : 0;
+    if (aguardando) {
+      hojeEl.className = 'sp-hoje sp-hoje--aviso';
+      hojeEl.innerHTML = `${ico('relogio')}<span><strong>${aguardando} ${aguardando > 1 ? 'batidas aguardando' : 'batida aguardando'} envio</strong><span class="muted xs">Será enviada quando a conexão voltar</span></span>`;
+    } else if (ts.length) {
+      const u = new Date(Math.max(...ts)), h = `${String(u.getHours()).padStart(2, '0')}:${String(u.getMinutes()).padStart(2, '0')}`;
+      hojeEl.className = 'sp-hoje sp-hoje--ok';
+      hojeEl.innerHTML = `${ico('check')}<span><strong>Última batida enviada às ${h}</strong><span class="muted xs">${window.ponto.rotulo(ts.length - 1)} · registrada no servidor</span></span>`;
+    } else {
+      hojeEl.className = 'sp-hoje';
+      hojeEl.innerHTML = `${ico('relogio')}<span><strong>Nenhuma batida hoje</strong><span class="muted xs">Entrada prevista às 08:00</span></span>`;
+    }
+    if (prox < 0 && !aguardando) hojeEl.querySelector('.xs').textContent = 'Todas as batidas de hoje registradas';
+
+    const pend = pendencias(), acao = pend.filter(d => d.status !== 'solicitado').length;
+    lista.innerHTML = pend.slice(0, MAX).map(item).join('');
+    lista.hidden = !pend.length;
+    mais.hidden = pend.length <= MAX;
+    mais.innerHTML = `Ver todas (${pend.length}) ${ico('seta')}`;
+    const ok = !acao && !aguardando;
+    icone.className = 'badge-icon ' + (ok ? 'badge-icon--ok' : 'badge-icon--pend');
+    icone.innerHTML = ico(ok ? 'check' : 'relogio', ' ico--18');
+    sub.textContent = acao ? `${acao} ${acao > 1 ? 'pendências precisam' : 'pendência precisa'} de você` : aguardando ? 'Aguardando conexão' : 'Tudo certo com seu ponto';
+  }
+  render();
+  document.addEventListener('ponto:registrado', render);
+  document.addEventListener('ponto:enviado', render);
 })();
 
 // Calendario do mes atual, com o dia de hoje destacado

@@ -38,6 +38,7 @@
     rotulo: i => BATIDAS[i],
     ts: () => est.ts.slice(),
     fotos: () => (est.fotos || []).slice(), // miniatura 3:4 de cada batida
+    aguardando: () => est.ts.filter((t, i) => t && est.pend[i]).length, // feitas sem internet, ainda nao enviadas
     zerar() { est = { data: hojeISO, ts: [null, null, null, null], pend: [], obs: [], fotos: [] }; salvar(); renderTimeline(); },
   };
   renderTimeline();
@@ -67,6 +68,12 @@
     conexao.textContent = on ? 'Online' : 'Sem internet · o registro será enviado quando a conexão voltar';
   }
   window.addEventListener('online', atualizarConexao);
+  // voltou a internet: as batidas guardadas no aparelho sao enviadas (PROTOTIPO: envio simulado)
+  window.addEventListener('online', () => {
+    if (!est.pend.some(Boolean)) return;
+    est.pend = []; salvar(); renderTimeline();
+    document.dispatchEvent(new CustomEvent('ponto:enviado'));
+  });
   window.addEventListener('offline', atualizarConexao);
 
   function atualizarTipo() {

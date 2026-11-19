@@ -213,7 +213,24 @@ a { text-decoration: none; color: inherit; }
 
 /* Calendario */
 /* Coluna lateral: calendario + cards compactos */
-.lateral { grid-column: 4; grid-row: 1 / span 2; align-self: start; min-width: 0; }
+.lateral { grid-column: 4; grid-row: 1 / span 2; align-self: start; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+/* Status do ponto: confirmacao de envio de hoje + ate 3 pendencias dos dias anteriores */
+.status-ponto { display: flex; flex-direction: column; gap: 12px; }
+.sp-hoje { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 8px; background: var(--bg); font-size: var(--fs-sm); line-height: 1.4; }
+.sp-hoje > .ico { margin-top: 2px; flex-shrink: 0; color: var(--ink-60); }
+.sp-hoje > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sp-hoje strong { color: var(--ink); font-weight: 600; }
+.sp-hoje--ok > .ico { color: var(--green); }
+.sp-hoje--aviso { background: #fff6e6; }
+.sp-hoje--aviso > .ico { color: #c26a00; }
+.sp-lista { list-style: none; padding: 0; display: flex; flex-direction: column; }
+.sp-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: var(--fs-sm); line-height: 1.4; }
+.sp-item + .sp-item { border-top: 1px solid var(--lilac-25); }
+.sp-item__txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sp-item__txt strong { color: var(--ink); font-weight: 600; }
+.btn--sm { height: 32px; padding: 0 12px; flex-shrink: 0; }
+.sp-item .tag-st { flex-shrink: 0; }
+.status-ponto .link-acao { margin-top: -4px; }
 .calendar { display: flex; flex-direction: column; gap: 16px; }
 
 /* feriado e ferias: continuacao do calendario, separados por linha */
