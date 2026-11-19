@@ -62,13 +62,16 @@ function renderDias(dias) {
       : `<span class="${d.saldo > 0 ? 'positive' : 'negative'}">${saldoTxt(d.saldo)}</span>`;
     const rotulo = STATUS[d.status];
     const nota = d.nota ? `<span class="dia__nota">${d.nota}</span>` : '';
-    const expande = d.batidas.length > 0;
+    // hoje sem batida tambem abre: explica o vazio e leva ao registro (a linha nao parece travada)
+    const semBatidaHoje = d.status === 'naoiniciado';
+    const expande = d.batidas.length > 0 || semBatidaHoje;
 
     // detalhe: comprovantes a esquerda; acao do dia a direita, na mesma altura e sob a seta de abrir
     const acaoDet = PEDE_AJUSTE.includes(d.status) ? `<button class="btn btn--soft btn--auto" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button>`
       : d.ajuste ? `<span class="dia__det-nota">Ajuste solicitado: ${BATIDAS[d.ajuste.k].toLowerCase()} às ${d.ajuste.hora} · aguardando o gestor</span>` : '';
     const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}" hidden>
-      <div class="dia__det-cards">
+      ${semBatidaHoje ? `<p class="dia__det-vazio">Nenhuma batida registrada hoje. Entrada prevista às 08:00.</p>
+      <div class="dia__det-acao"><a class="btn btn--primary btn--auto" href="index.html#registrar">Registrar ponto</a></div>` : `<div class="dia__det-cards">
       ${d.batidas.map((v, k) => `<div class="det">
         <div class="det__topo">
           <strong>${BATIDAS[k]} - ${hm(v)}</strong>
@@ -78,7 +81,7 @@ function renderDias(dias) {
         ${d.obs[k] ? `<span class="det__obs" title="${d.obs[k]}">“${d.obs[k]}”</span>` : ''}
       </div>`).join('')}
       </div>
-      ${acaoDet ? `<div class="dia__det-acao">${acaoDet}</div>` : ''}
+      ${acaoDet ? `<div class="dia__det-acao">${acaoDet}</div>` : ''}`}
     </div>`;
 
     return `<div class="dia dia--${d.status}">

@@ -497,6 +497,7 @@ a { text-decoration: none; color: inherit; }
 /* acao do dia: alinhada a direita, sob a seta de abrir a linha */
 .dia__det-acao { flex-shrink: 0; margin-left: auto; display: flex; align-items: center; }
 .dia__det-nota { font-size: var(--fs-sm); color: var(--primary-dark); }
+.dia__det-vazio { flex: 1; font-size: var(--fs-sm); color: var(--ink-60); padding: 12px 0; }
 /* card da batida: titulo e link na 1a linha; meio e observacao embaixo, largura inteira, tudo alinhado ao topo */
 .det { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid var(--lilac-25); border-radius: 10px; background: #fff; }
 .det__topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

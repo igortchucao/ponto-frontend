@@ -194,6 +194,8 @@
 
   const btn = document.getElementById('abrir-registro');
   if (btn) btn.addEventListener('click', () => abrir());
+  // atalho "Registrar ponto" da Minha jornada (dia de hoje sem batida)
+  if (btn && location.hash === '#registrar') { history.replaceState(null, '', location.pathname); abrir(); }
   window.abrirRegistro = abrir; // usado pela tabela de tarefas
   document.getElementById('fechar-registro').addEventListener('click', fechar);
   confirmar.addEventListener('click', registrar);
