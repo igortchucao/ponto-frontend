@@ -1,3 +1,4 @@
+
 const EMPRESA = { nome: 'Empresa Exemplo Ltda.', cnpj: '12.345.678/0001-90', local: 'Sede · Av. Paulista, 1000 · São Paulo/SP', colaborador: 'Filipe', cpf: '***.456.789-**' };
 
 let ano = hoje.getFullYear(), mes = hoje.getMonth();
@@ -29,6 +30,8 @@ function textoBusca(d) {
   return norm([dt.toLocaleDateString('pt-BR'), dt.toLocaleDateString('pt-BR', { weekday: 'long' }), d.nota || ''].join(' '));
 }
 
+// dias abertos sobrevivem ao redesenho (ex.: a barra de rolagem que surge ao abrir muda a largura e recalcula as linhas)
+const ABERTOS = new Set();
 function renderDias(dias) {
   const st = document.getElementById('filtro-status').value;
   const termo = norm(document.getElementById('busca-dias').value.trim());
@@ -65,11 +68,12 @@ function renderDias(dias) {
     // hoje sem batida tambem abre: explica o vazio e leva ao registro (a linha nao parece travada)
     const semBatidaHoje = d.status === 'naoiniciado';
     const expande = d.batidas.length > 0 || semBatidaHoje;
+    const aberto = expande && ABERTOS.has(isoDia(d.data));
 
     // detalhe: comprovantes a esquerda; acao do dia a direita, na mesma altura e sob a seta de abrir
     const acaoDet = PEDE_AJUSTE.includes(d.status) ? `<button class="btn btn--soft btn--auto" data-ajuste="${isoDia(d.data)}">Solicitar ajuste</button>`
       : d.ajuste ? `<span class="dia__det-nota">Ajuste solicitado: ${BATIDAS[d.ajuste.k].toLowerCase()} às ${d.ajuste.hora} · aguardando o gestor</span>` : '';
-    const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}" hidden>
+    const detalhes = !expande ? '' : `<div class="dia__det" id="det-${i}"${aberto ? '' : ' hidden'}>
       ${semBatidaHoje ? `<p class="dia__det-vazio">Nenhuma batida registrada hoje. Entrada prevista às 08:00.</p>
       <div class="dia__det-acao"><a class="btn btn--primary btn--auto" href="index.html#registrar">Registrar ponto</a></div>` : `<div class="dia__det-cards">
       ${d.batidas.map((v, k) => `<div class="det">
@@ -84,14 +88,14 @@ function renderDias(dias) {
       ${acaoDet ? `<div class="dia__det-acao">${acaoDet}</div>` : ''}`}
     </div>`;
 
-    return `<div class="dia dia--${d.status}">
+    return `<div class="dia dia--${d.status}" data-iso="${isoDia(d.data)}">
       <div class="dia__linha${expande ? ' is-clicavel' : ''}">
         <span class="dia__data"><strong>${data}</strong> <span class="muted">${sem}</span>${nota}</span>
         ${cel}
         <span class="dia__total" data-rotulo="Total">${total}</span>
         <span class="dia__saldo" data-rotulo="Diferença">${saldo}</span>
         <span class="dia__status">${semDados ? '' : `<span class="tag-st tag-st--${d.status}">${rotulo}</span>`}</span>
-        ${expande ? `<button class="dia__toggle" aria-expanded="false" aria-controls="det-${i}" aria-label="Ver detalhes do dia ${data}"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>` : '<span></span>'}
+        ${expande ? `<button class="dia__toggle" aria-expanded="${aberto}" aria-controls="det-${i}" aria-label="Ver detalhes do dia ${data}"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>` : '<span></span>'}
       </div>
       ${detalhes}
     </div>`;
@@ -134,6 +138,8 @@ document.getElementById('dias').addEventListener('click', e => {
     const aberto = tog.getAttribute('aria-expanded') === 'true';
     tog.setAttribute('aria-expanded', String(!aberto));
     det.hidden = aberto;
+    const iso = linha.parentElement.dataset.iso;
+    if (aberto) ABERTOS.delete(iso); else ABERTOS.add(iso);
     return;
   }
   const comp = e.target.closest('[data-comp]');
