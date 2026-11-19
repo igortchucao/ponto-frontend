@@ -64,7 +64,8 @@
 
   function atualizarConexao() {
     const on = navigator.onLine;
-    conexao.classList.toggle('is-offline', !on);
+    conexao.classList.toggle('tag-st--concluido', on);
+    conexao.classList.toggle('tag-st--atencao', !on);
     conexao.textContent = on ? 'Online' : 'Sem internet · o registro será enviado quando a conexão voltar';
   }
   window.addEventListener('online', atualizarConexao);
