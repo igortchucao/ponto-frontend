@@ -228,7 +228,6 @@ a { text-decoration: none; color: inherit; }
 .sp-item + .sp-item { border-top: 1px solid var(--lilac-25); }
 .sp-item__txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sp-item__txt strong { color: var(--ink); font-weight: 600; }
-.btn--sm { height: 32px; padding: 0 12px; flex-shrink: 0; }
 .sp-item .tag-st { flex-shrink: 0; }
 .status-ponto .link-acao { margin-top: -4px; }
 .calendar { display: flex; flex-direction: column; gap: 16px; }
@@ -779,3 +778,11 @@ body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important
   .metrica:first-child { padding-right: 0; }
   .metrica + .metrica { border-left: 0; padding-left: 0; border-top: 1px solid var(--lilac-25); padding-top: 20px; }
 }
+
+/* Acao leve do Status do ponto: texto + seta, sem fundo; fundo so no hover (area de clique 32px) */
+.sp-acao {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 8px; margin-right: -8px;
+  border-radius: 8px; color: var(--primary); font-size: 0.8125rem; font-weight: 600; /* 13px: menor que o texto do item, para nao competir */
+}
+.sp-acao:hover { background: var(--lilac-10); }
+.sp-acao:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

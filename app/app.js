@@ -29,7 +29,7 @@ document.getElementById('ponto-data').textContent =
     const iso = isoDia(dia.data), quando = dataCurta(dia.data);
     if (dia.status === 'solicitado') return `<li class="sp-item"><div class="sp-item__txt"><strong>Ajuste enviado</strong><span class="muted xs">${quando}</span></div><span class="tag-st tag-st--solicitado">Aguardando gestor</span></li>`;
     const oque = dia.status === 'incompleto' ? `Falta a batida de ${BATIDAS[dia.falta].toLowerCase()}` : `Faltam ${duracao(-dia.saldo)} para 8h`;
-    return `<li class="sp-item sp-item--acao"><div class="sp-item__txt"><strong>${oque}</strong><span class="muted xs">${quando}</span></div><a class="btn btn--soft btn--sm" href="historico.html#ajuste=${iso}">Solicitar ajuste</a></li>`;
+    return `<li class="sp-item sp-item--acao"><div class="sp-item__txt"><strong>${oque}</strong><span class="muted xs">${quando}</span></div><a class="sp-acao" href="historico.html#ajuste=${iso}">Solicitar ajuste ${ico('seta')}</a></li>`;
   }
 
   function render() {
