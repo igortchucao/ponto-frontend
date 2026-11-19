@@ -777,3 +777,29 @@ body.modo-pj [data-clt], body:not(.modo-pj) [data-pj] { display: none !important
 }
 .sp-acao:hover { background: var(--lilac-10); }
 .sp-acao:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Solicitacoes: pedidos de ajuste e resposta do gestor */
+.sol__cab, .sol__linha {
+  display: grid; align-items: center; gap: 32px; padding: 0 24px;
+  grid-template-columns: minmax(110px, 1fr) minmax(170px, 1.4fr) minmax(180px, 2fr) minmax(90px, .8fr) minmax(140px, 1fr) 150px;
+}
+.sol__lista { list-style: none; margin: 0; padding: 0; }
+.sol__item { border-bottom: 1px solid var(--lilac-25); }
+.sol__item:last-child { border-bottom: 0; }
+.sol__item--recusado { background: #fff6f5; }
+.sol__linha { min-height: 52px; padding-block: 8px; font-size: var(--fs-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sol__motivo { color: var(--ink-60); }
+.sol__linha .sp-acao { justify-self: start; }
+.sol__resposta { margin: 0 24px 12px; padding: 8px 12px; border-left: 3px solid #c0392b; background: #fff; border-radius: 0 6px 6px 0; font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+.sol__resposta strong { display: block; font-size: var(--fs-xs); color: #a5281b; }
+.sol__resposta--ok { border-left-color: #018b1d; background: #f4fbf5; color: var(--ink-60); }
+.sol__vazio { padding: 32px 24px; text-align: center; color: var(--ink-60); font-size: var(--fs-sm); }
+@media (max-width: 1100px) {
+  .sol__cab { display: none; }
+  .sol__linha { grid-template-columns: 1fr 1fr; row-gap: 8px; padding-block: 14px; }
+  .sol__linha > [data-rotulo] { display: flex; flex-direction: column; }
+  .sol__linha > [data-rotulo]::before { content: attr(data-rotulo); font-size: var(--fs-xs); color: var(--ink-60); }
+  .sol__motivo { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) { .sol__linha { padding-inline: 16px; } .sol__resposta { margin-inline: 16px; } }
+.sp-item__link { color: inherit; text-decoration: none; } .sp-item__link:hover strong { color: var(--primary); text-decoration: underline; }

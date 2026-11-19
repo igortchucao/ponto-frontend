@@ -18,7 +18,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 ## Rodar e ver
 - Código em `app/` – HTML, CSS e JS puro, sem build nem dependências.
 - Servidor local com recarga automática: `node app/servidor.js` → http://localhost:8125
-- Telas: `index.html` (Início), `tarefas.html` (Minhas tarefas), `historico.html` (Minha jornada: registros diários com busca e filtro de status, e banco de horas). `escala.html` só redireciona para `historico.html#banco`.
+- Telas: `index.html` (Início), `tarefas.html` (Minhas tarefas), `historico.html` (Minha jornada: registros diários com busca e filtro de status, e banco de horas), `solicitacoes.html` (Solicitações: pedidos de ajuste e resposta do gestor). `escala.html` só redireciona para `historico.html#banco`.
 
 ## Arquivos
 - `styles.css` – todos os estilos e tokens (`:root`).
@@ -28,6 +28,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - `app.js` – só do Início: Status do ponto (2º card da 1ª linha), calendário, card Minhas horas.
 - `dias.js` – gerador dos dias de ponto (status, batidas, ajustes pedidos), fonte única da Minha jornada e do card Status do ponto da home.
 - `historico.js` – resumo e registros por dia de Minha jornada; `banco.js` – saldo, vencimentos e extrato do banco de horas na mesma tela.
+- `solicitacoes.js` – lista os pedidos de ajuste (de `AJUSTES`) com status; um aprovado e um recusado são exemplos fixos até existir a tela do gestor.
 - Dados são de exemplo (PROTOTIPO nos comentários); no produto virão da API.
 
 ## Design system

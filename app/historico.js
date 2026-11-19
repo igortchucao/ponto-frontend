@@ -209,7 +209,7 @@ function abrirAjuste(iso) {
 }
 document.getElementById('aj-form').addEventListener('submit', e => {
   e.preventDefault();
-  AJUSTES[ajusteDia] = { k: +document.getElementById('aj-batida').value, hora: document.getElementById('aj-hora').value, motivo: document.getElementById('aj-motivo').value.trim() };
+  AJUSTES[ajusteDia] = { enviado: Date.now(), k: +document.getElementById('aj-batida').value, hora: document.getElementById('aj-hora').value, motivo: document.getElementById('aj-motivo').value.trim() };
   salvarAjustes();
   modalAj.close();
   render();

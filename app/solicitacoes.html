@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de ponto – Solicitações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar__top">
+      <div class="logo"></div>
+      <nav class="nav">
+        <a class="nav__item" href="index.html"><span class="nav__ico" style="--ico:url(assets/nav-inicio.svg)" aria-hidden="true"></span><span>Início</span></a>
+        <a class="nav__item" href="historico.html" data-clt><span class="nav__ico" style="--ico:url(assets/nav-jornada.svg)" aria-hidden="true"></span><span>Minha jornada</span></a>
+        <a class="nav__item" href="tarefas.html"><span class="nav__ico" style="--ico:url(assets/nav-tarefas.svg)" aria-hidden="true"></span><span>Minhas tarefas</span></a>
+        <a class="nav__item" href="#" data-clt><span class="nav__ico" style="--ico:url(assets/nav-ausencias.svg)" aria-hidden="true"></span><span>Ausências e folgas</span></a>
+        <a class="nav__item is-active" href="solicitacoes.html" aria-current="page"><span class="nav__ico" style="--ico:url(assets/nav-solicitacoes.svg)" aria-hidden="true"></span><span>Solicitações</span></a>
+      </nav>
+    </div>
+    <nav class="nav nav--bottom">
+      <a class="nav__item" href="#"><span class="nav__ico" style="--ico:url(assets/nav-config.svg)" aria-hidden="true"></span><span>Configurações</span></a>
+      <a class="nav__item" href="#"><span class="nav__ico" style="--ico:url(assets/nav-ajuda.svg)" aria-hidden="true"></span><span>Ajuda</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <h1 class="page-title">Solicitações</h1>
+      <div class="page-head__acoes">
+        <!-- EXPLORACAO: toggle CLT/PJ so para testar a interface; nao entra no produto final -->
+      <div class="modo" role="group" aria-label="Tipo de contrato (exploração)">
+        <button type="button" class="modo__op" data-modo="clt" aria-pressed="true">CLT</button>
+        <button type="button" class="modo__op" data-modo="pj" aria-pressed="false">PJ</button>
+      </div>
+      </div>
+    </header>
+
+    <!-- Pedidos de ajuste enviados ao gestor e a resposta de cada um -->
+    <section class="card lista sol" data-clt>
+      <div class="lista__topo">
+        <div class="card__titulos"><h2 class="card__title">Pedidos de ajuste</h2><span class="card__sub" id="sol-sub"></span></div>
+        <label class="filtro">
+          <select id="filtro-sol" aria-label="Filtrar por status">
+            <option value="">Todos os status</option>
+            <option value="aguardando">Aguardando gestor</option>
+            <option value="aprovado">Aprovados</option>
+            <option value="recusado">Recusados</option>
+          </select>
+        </label>
+      </div>
+      <div class="lista__cab sol__cab" aria-hidden="true">
+        <span>Dia</span><span>Pedido</span><span>Seu motivo</span><span>Enviado em</span><span>Status</span><span></span>
+      </div>
+      <ul class="sol__lista" id="sol-lista"></ul>
+    </section>
+
+    <!-- PJ: pedido de ajuste e de batida de ponto, que o contrato PJ nao tem -->
+    <section class="card pj-vazio" data-pj>
+      <span class="badge-icon"><span class="ico" style="--ico:url(assets/nav-solicitacoes.svg)" aria-hidden="true"></span></span>
+      <h2 class="card__title">Sem solicitações no contrato PJ</h2>
+      <p class="muted">Os pedidos de ajuste são para batidas de ponto, que o contrato PJ não tem.</p>
+      <a class="btn btn--primary btn--auto" href="tarefas.html">Ver minhas tarefas</a>
+    </section>
+  </main>
+</div>
+
+<script src="comum.js"></script>
+<script src="registro.js"></script>
+<script src="dias.js"></script>
+<script src="solicitacoes.js"></script>
+</body>
+</html>
