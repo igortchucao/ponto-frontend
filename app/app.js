@@ -1,14 +1,14 @@
 document.getElementById('ponto-data').textContent =
   new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-// Status do ponto (dentro do card Meu ponto): responde "meu ponto esta em ordem?". Nunca some, so muda de estado.
+// Status do ponto (lateral): responde "meu ponto esta em ordem?". Nunca some, so muda de estado.
 // Hoje: ultima batida enviada / aguardando envio / nenhuma batida. Dias anteriores (30 dias): ate 3 pendencias.
 // Os dias vem de dias.js, a mesma fonte da Minha jornada.
 (function () {
   const lista = document.getElementById('sp-lista');
   if (!lista) return;
   const MAX = 3;
-  const sub = document.getElementById('sp-sub');
+  const icone = document.getElementById('sp-icone'), sub = document.getElementById('sp-sub');
   const hojeEl = document.getElementById('sp-hoje'), mais = document.getElementById('sp-mais');
   const ico = (svg, cls = '') => `<span class="ico${cls}" style="--ico:url(assets/${svg}.svg)" aria-hidden="true"></span>`;
   const duracao = min => `${Math.floor(min / 60) ? Math.floor(min / 60) + 'h ' : ''}${String(min % 60).padStart(2, '0')}min`;
@@ -55,9 +55,10 @@ document.getElementById('ponto-data').textContent =
     lista.hidden = !pend.length;
     mais.hidden = pend.length <= MAX;
     mais.innerHTML = `Ver todas (${pend.length}) ${ico('seta')}`;
-    // resumo em tag: vermelho quando algo depende do colaborador, amarelo sem conexao, verde tudo certo
-    sub.className = 'tag-st tag-st--' + (acao ? 'urgente' : aguardando ? 'atencao' : 'concluido');
-    sub.textContent = acao ? `${acao} ${acao > 1 ? 'pendências' : 'pendência'}` : aguardando ? 'Aguardando conexão' : 'Tudo certo';
+    const ok = !acao && !aguardando;
+    icone.className = 'badge-icon ' + (ok ? 'badge-icon--ok' : 'badge-icon--pend');
+    icone.innerHTML = ico(ok ? 'check' : 'relogio', ' ico--18');
+    sub.textContent = acao ? `${acao} ${acao > 1 ? 'pendências precisam' : 'pendência precisa'} de você` : aguardando ? 'Aguardando conexão' : 'Tudo certo com seu ponto';
   }
   render();
   document.addEventListener('ponto:registrado', render);
@@ -108,69 +109,18 @@ document.getElementById('ponto-data').textContent =
     el("h-trab").textContent = fmt(mes);
     el("h-prog").setAttribute("aria-valuenow", pct);
     el("h-prog").firstElementChild.style.width = pct + "%";
-    el("h-trab-sub").textContent = `${pct}% das 200h previstas`;
-    // hoje: quanto falta para fechar a jornada (o que passar de 8h vai para o banco)
-    const pctDia = Math.min(100, Math.round(h / JORNADA * 100));
-    el("h-dia").textContent = fmt(h);
-    el("h-dia-prog").setAttribute("aria-valuenow", pctDia);
-    el("h-dia-prog").firstElementChild.style.width = pctDia + "%";
-    el("h-dia-sub").textContent = h >= JORNADA ? "Jornada de 8h completa" : `Faltam ${fmt(JORNADA - h)} para 8h`;
+    el("h-trab-sub").textContent = `${pct}% das 200h · hoje ${fmt(h)} de 8h`;
     el("h-banco").textContent = "+" + fmt(BASE_BANCO + extra);
     el("h-banco-sub").textContent = extra ? `Hoje +${fmt(extra)} além das 8h` : "Só conta o que passar de 8h no dia";
     const t = window.tarefasHoras ? window.tarefasHoras() : { total: 0, hoje: 0 };
     el("h-tarefas").textContent = fmt(t.total);
-    el("h-tarefas-hoje").textContent = "Hoje " + fmt(t.hoje);
+    el("h-tarefas-hoje").textContent = "· hoje " + fmt(t.hoje);
     // PJ
     el("pj-mes").textContent = fmt(t.total);
     el("pj-hoje").textContent = fmt(t.hoje);
     el("pj-ativa").textContent = t.atual ? relogio(t.atualSeg) : "—";
     el("pj-ativa-nome").textContent = t.atual ? "#" + t.atual.id + " · " + t.atual.nome : "Nenhuma tarefa em andamento";
-    semanaHoje(h);
   }
-
-  // Esta semana (seg a sex): horas por dia contra a jornada de 8h. Uma serie so (cor primaria);
-  // dia com problema fica vermelho e sempre com o rotulo escrito (cor nunca sozinha).
-  // Dias passados vem de dias.js (mesma fonte da Minha jornada); hoje e ao vivo.
-  const ESCALA = 10 * 3600; // topo do grafico: 10h, para a linha de 8h ficar visivel
-  const semanaEl = el("semana");
-  let somaPassados = 0, previstoSemana = 0;
-  function construirSemana() {
-    if (!semanaEl) return;
-    const seg = new Date(hoje0()); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));
-    const ROT = { concluido: "Concluído", incompleto: "Incompleto", pendente: "Faltam horas", solicitado: "Aguardando gestor", feriado: "Feriado" };
-    somaPassados = 0; previstoSemana = 0;
-    semanaEl.innerHTML = [0, 1, 2, 3, 4].map(i => {
-      const d = new Date(seg); d.setDate(seg.getDate() + i);
-      const ehHoje = d.getTime() === hoje0().getTime(), futuro = d > hoje0();
-      const dia = futuro || ehHoje ? null : gerarDia(d);
-      const s = dia && dia.total ? dia.total * 60 : 0;
-      somaPassados += s;
-      const feriado = !!FERIADOS[`${d.getMonth() + 1}-${d.getDate()}`];
-      if (!feriado) previstoSemana += JORNADA;
-      const st = feriado ? "feriado" : ehHoje ? "hoje" : futuro ? "futuro" : dia.status;
-      const problema = ["incompleto", "pendente"].includes(st);
-      const rot = feriado ? "Feriado" : ehHoje ? "Hoje" : futuro ? "Previsto" : ROT[st] || "";
-      const nome = d.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
-      const pct = Math.min(100, s / ESCALA * 100);
-      return `<li class="semana__dia semana__dia--${st}${problema ? " is-problema" : ""}"${ehHoje ? ' id="semana-hoje"' : ""}>
-        <div class="semana__trilho"><span class="semana__barra" style="height:${pct}%"></span></div>
-        <span class="semana__nome">${nome.charAt(0).toUpperCase() + nome.slice(1)} ${String(d.getDate()).padStart(2, "0")}</span>
-        <strong class="semana__h">${futuro || st === "feriado" ? "—" : fmt(s)}</strong>
-        <span class="semana__st">${rot}</span>
-      </li>`;
-    }).join("");
-  }
-  function hoje0() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
-  function semanaHoje(h) {
-    const li = document.getElementById("semana-hoje");
-    if (li) {
-      li.querySelector(".semana__barra").style.height = Math.min(100, h / ESCALA * 100) + "%";
-      li.querySelector(".semana__h").textContent = fmt(h);
-    }
-    const tot = el("semana-total");
-    if (tot) tot.textContent = `${fmt(somaPassados + h)} de ${previstoSemana / 3600}h previstas`;
-  }
-  construirSemana();
   atualizar();
   setInterval(atualizar, 1000);
 })();
