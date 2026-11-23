@@ -18,7 +18,7 @@
         <a class="nav__item" href="index.html"><span class="nav__ico" style="--ico:url(assets/nav-inicio.svg)" aria-hidden="true"></span><span>Início</span></a>
         <a class="nav__item is-active" href="historico.html" data-clt aria-current="page"><span class="nav__ico" style="--ico:url(assets/nav-jornada.svg)" aria-hidden="true"></span><span>Minha jornada</span></a>
         <a class="nav__item" href="tarefas.html"><span class="nav__ico" style="--ico:url(assets/nav-tarefas.svg)" aria-hidden="true"></span><span>Minhas tarefas</span></a>
-        <a class="nav__item" href="#" data-clt><span class="nav__ico" style="--ico:url(assets/nav-ausencias.svg)" aria-hidden="true"></span><span>Ausências e folgas</span></a>
+        <a class="nav__item" href="historico.html#ausencias" data-clt><span class="nav__ico" style="--ico:url(assets/nav-ausencias.svg)" aria-hidden="true"></span><span>Ausências e folgas</span></a>
         <a class="nav__item" href="solicitacoes.html"><span class="nav__ico" style="--ico:url(assets/nav-solicitacoes.svg)" aria-hidden="true"></span><span>Solicitações</span></a>
       </nav>
     </div>
@@ -53,6 +53,7 @@
         <div class="abas" role="tablist" aria-label="Banco de horas">
           <button class="aba is-ativa" role="tab" id="aba-saldo" aria-selected="true" aria-controls="painel-saldo">Saldo</button>
           <button class="aba" role="tab" id="aba-extrato" aria-selected="false" aria-controls="painel-extrato" tabindex="-1">Extrato</button>
+          <button class="aba" role="tab" id="aba-ausencias" aria-selected="false" aria-controls="painel-ausencias" tabindex="-1">Ausências e folgas</button>
         </div>
       </div>
 
@@ -62,7 +63,7 @@
             <h3 class="saldo__tit">Saldo atual</h3>
             <strong class="info__saldo positive" id="saldo-total"></strong>
             <span class="muted xs">Atualizado com as batidas de hoje</span>
-            <button class="btn btn--primary btn--auto" disabled title="Em breve">Solicitar folga com banco</button>
+            <button class="btn btn--primary btn--auto" type="button" data-abrir-folga>Solicitar folga com banco</button>
           </div>
           <div class="saldo__bloco">
             <h3 class="saldo__tit">Este mês</h3>
@@ -95,6 +96,29 @@
             <button class="pag__btn" type="button" data-pag="prox" aria-label="Próxima página"><span class="ico" style="--ico:url(assets/seta.svg)" aria-hidden="true"></span></button>
           </div>
         </nav>
+      </div>
+      <!-- Ausencias e folgas: ferias, justificativa de ausencia e folga com o banco -->
+      <div class="painel" role="tabpanel" id="painel-ausencias" aria-labelledby="aba-ausencias" hidden>
+        <div class="saldo aus">
+          <div class="saldo__principal">
+            <h3 class="saldo__tit">Férias</h3>
+            <strong class="info__saldo" id="ferias-dias"></strong>
+            <span class="muted xs" id="ferias-sub"></span>
+            <ul class="info__lista" id="ferias-lista"></ul>
+          </div>
+          <div class="aus__bloco">
+            <h3 class="saldo__tit">Justificar ausência</h3>
+            <p class="muted">Falta, atraso ou saída antecipada por consulta, doença e outros motivos. Com comprovante, as horas não saem do banco.</p>
+            <ul class="aus__lista" id="aus-just"></ul>
+            <button class="btn btn--soft btn--auto" type="button" data-abrir-just>Justificar ausência</button>
+          </div>
+          <div class="aus__bloco">
+            <h3 class="saldo__tit">Folga com banco de horas</h3>
+            <p class="muted" id="folga-saldo"></p>
+            <ul class="aus__lista" id="aus-folga"></ul>
+            <button class="btn btn--soft btn--auto" type="button" data-abrir-folga>Solicitar folga</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -187,11 +211,73 @@
     <button class="btn btn--primary btn--block" type="submit">Enviar pedido</button>
   </form>
 </dialog>
+<dialog class="modal modal--ajuste" id="modal-just" aria-labelledby="just-titulo">
+  <div class="modal__head">
+    <div>
+      <h2 class="modal__title" id="just-titulo">Justificar ausência</h2>
+      <p class="muted">O pedido vai para o seu gestor.</p>
+    </div>
+    <button class="modal__close" type="button" data-fechar aria-label="Fechar"><span class="ico ico--20" style="--ico:url(assets/x.svg)" aria-hidden="true"></span></button>
+  </div>
+  <form class="aj" id="just-form">
+    <div class="aj__linha">
+      <label class="aj__campo" for="just-dia"><span class="aj__rotulo">Dia</span><input type="date" id="just-dia" required></label>
+      <label class="aj__campo" for="just-motivo"><span class="aj__rotulo">Motivo</span>
+        <select id="just-motivo">
+          <option>Consulta médica</option><option>Doença</option><option>Acompanhar filho ou dependente</option>
+          <option>Doação de sangue</option><option>Luto</option><option>Casamento</option><option>Outro</option>
+        </select>
+      </label>
+    </div>
+    <div class="aj__linha">
+      <label class="aj__campo" for="just-periodo"><span class="aj__rotulo">Período</span>
+        <select id="just-periodo"><option value="dia">Dia inteiro</option><option value="parte">Parte do dia</option></select>
+      </label>
+      <div class="aj__campo" id="just-horas" hidden>
+        <span class="aj__rotulo">Das · até</span>
+        <span class="aus__de-ate"><input type="time" id="just-ini" value="08:00" aria-label="Início"><input type="time" id="just-fim" value="12:00" aria-label="Fim"></span>
+      </div>
+    </div>
+    <label class="aj__campo" for="just-anexo"><span class="aj__rotulo">Atestado ou comprovante</span>
+      <input type="file" id="just-anexo" accept=".pdf,.jpg,.jpeg,.png">
+      <span class="muted xs">PDF, JPG ou PNG. Sem comprovante, as horas podem sair do banco.</span>
+    </label>
+    <label class="aj__campo" for="just-obs"><span class="aj__rotulo">Observação <span class="muted">(opcional)</span></span>
+      <textarea id="just-obs" rows="2" maxlength="200"></textarea>
+    </label>
+    <button class="btn btn--primary btn--block" type="submit">Enviar justificativa</button>
+  </form>
+</dialog>
+
+<dialog class="modal modal--ajuste" id="modal-folga" aria-labelledby="folga-titulo">
+  <div class="modal__head">
+    <div>
+      <h2 class="modal__title" id="folga-titulo">Solicitar folga com banco</h2>
+      <p class="muted">O pedido vai para o seu gestor.</p>
+    </div>
+    <button class="modal__close" type="button" data-fechar aria-label="Fechar"><span class="ico ico--20" style="--ico:url(assets/x.svg)" aria-hidden="true"></span></button>
+  </div>
+  <form class="aj" id="folga-form">
+    <div class="aj__linha">
+      <label class="aj__campo" for="folga-dia"><span class="aj__rotulo">Dia</span><input type="date" id="folga-dia" required></label>
+      <label class="aj__campo" for="folga-periodo"><span class="aj__rotulo">Período</span>
+        <select id="folga-periodo"><option value="dia">Dia inteiro (8h)</option><option value="parte">Parte do dia</option></select>
+      </label>
+    </div>
+    <div class="aj__campo" id="folga-horas" hidden>
+      <span class="aj__rotulo">Das · até</span>
+      <span class="aus__de-ate"><input type="time" id="folga-ini" value="13:00" aria-label="Início"><input type="time" id="folga-fim" value="17:00" aria-label="Fim"></span>
+    </div>
+    <p class="aus__conta" id="folga-conta" aria-live="polite"></p>
+    <button class="btn btn--primary btn--block" type="submit" id="folga-enviar">Enviar pedido</button>
+  </form>
+</dialog>
 
 <script src="comum.js"></script>
 <script src="registro.js"></script>
 <script src="dias.js"></script>
 <script src="banco.js"></script>
+<script src="ausencias.js"></script>
 <script src="historico.js"></script>
 </body>
 </html>

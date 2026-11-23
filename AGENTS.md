@@ -28,6 +28,7 @@ Lido pelo Codex (GPT) e pelo Claude (via CLAUDE.md). Fonte única das regras: mu
 - `app.js` – só do Início: Status do ponto (2º card da 1ª linha), calendário, card Minhas horas.
 - `dias.js` – gerador dos dias de ponto (status, batidas, ajustes pedidos), fonte única da Minha jornada e do card Status do ponto da home.
 - `historico.js` – resumo e registros por dia de Minha jornada; `banco.js` – saldo, vencimentos e extrato do banco de horas na mesma tela.
+- `ausencias.js` – aba Ausências e folgas do Banco de horas (Minha jornada): férias, justificativa com comprovante e folga com banco; pedidos em `ponto.ausencias`. O menu abre em `historico.html#ausencias`.
 - `solicitacoes.js` – lista os pedidos de ajuste (de `AJUSTES`) com status; um aprovado e um recusado são exemplos fixos até existir a tela do gestor.
 - Dados são de exemplo (PROTOTIPO nos comentários); no produto virão da API.
 

@@ -20,7 +20,7 @@ const modoPJ = () => document.body.classList.contains("modo-pj");
   b.type = "button"; b.className = "modo__zerar"; b.textContent = "Zerar dia";
   b.title = "Apaga as batidas, o tempo das tarefas e os pedidos de ajuste deste aparelho (só exploração)";
   b.addEventListener("click", () => {
-    try { localStorage.removeItem("ponto.batidas"); localStorage.removeItem("ponto.tarefas"); localStorage.removeItem("ponto.ajustes"); } catch (e) {}
+    try { localStorage.removeItem("ponto.batidas"); localStorage.removeItem("ponto.tarefas"); localStorage.removeItem("ponto.ajustes"); localStorage.removeItem("ponto.ausencias"); } catch (e) {}
     location.reload();
   });
   modo.after(b);
